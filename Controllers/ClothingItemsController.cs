@@ -193,10 +193,7 @@ public class ClothingItemsController : Controller
             ViewBag.ReturnToDonation = true;
         }
 
-        LoadFormData();
-        LoadDonations("Selecciona la donacion");
-        // LoadLocations("Selecciona la sede");
-        // LoadCategories("Selecciona la categoria");
+        LoadFormData(clothingItem);
         ViewBag.ReturnToDonation = returnToDonation;
 
         return View("Form", clothingItem);
@@ -207,13 +204,33 @@ public class ClothingItemsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(ClothingItem clothingItem, bool returnToDonation = false)
     {
+
+        ModelState.Remove(nameof(returnToDonation));
+
         if (!ModelState.IsValid)
         {
+
+            // Comprobar errores en consola:
+            var errores = ModelState
+                .Where(x => x.Value != null && x.Value.Errors.Count > 0)
+                .Select(x => new { 
+                    Campo = x.Key, 
+                    Errores = string.Join(", ", x.Value!.Errors
+                        .Select(e => e.ErrorMessage ?? e.Exception?.Message ?? "Error desconocido")) 
+                });
+
+            // Cambiado a Console.WriteLine para que pinte en la terminal de dotnet watch
+            Console.WriteLine("=== ERRORES DE VALIDACIÓN ENCONTRADOS ===");
+            foreach (var err in errores)
+            {
+                Console.WriteLine($"👉 Campo: {err.Campo} | Detalle: {err.Errores}");
+            }
+            Console.WriteLine("=========================================");
+
             // Hay que volver a cargar los desplegables, o el formulario reaparece sin opciones.
-            LoadDonations("Selecciona la donacion");
-            LoadLocations("Selecciona la sede");
-            LoadCategories("Selecciona la categoria");
+            LoadFormData(clothingItem);
             ViewBag.ReturnToDonation = returnToDonation;
+            TempData["Error"] = "Error al intentar guardar los datos de la prenda.";
             return View("Form", clothingItem);
         }
 
@@ -293,12 +310,9 @@ public class ClothingItemsController : Controller
         }
 
         LoadFormData(clothingItem);
-        // LoadDonations("Selecciona la donacion");
-        // LoadLocations("Selecciona la sede");
-        // LoadCategories("Selecciona la categoria");
         ViewBag.ReturnToDonation = returnToDonation;
 
-            return View("Form", clothingItem);
+        return View("Form", clothingItem);
     }
 
     [Authorize(Roles = RoleNames.Admin)]
@@ -388,7 +402,7 @@ public class ClothingItemsController : Controller
 
     private void LoadFormData(ClothingItem? clothingItem = null)
     {
-        // TODO: Cargar donaciones
+        LoadDonations("Selecciona la donacion", clothingItem?.DonationId.ToString() ?? "");
         LoadCategories("Selecciona la categoria", clothingItem?.CategoryId.ToString() ?? "");
         // TODO: Cargar tipo de talla
         LoadColors("Selecciona el color", ((int?)clothingItem?.Color).ToString() ?? "");
