@@ -148,14 +148,29 @@ public class ClothingItemsController : Controller
 
     public IActionResult Details(int id, bool returnToDonation = false)
     {
-        // TODO: CArgar reservas solo para usuario logado: Todas para admins, solo las propias para usuarios
+        // TODO: Cargar reservas solo para usuario logado: Todas para admins, solo las propias para usuarios
 
-        var clothingItem = context.ClothingItems
+        var clothingItemQuery = context.ClothingItems
+            .Where(i => i.Id == id)
             .Include(i => i.Category)
             .Include(i => i.Location)
             .Include(i => i.Donation)
-            .Include(i => i.Reservations)
-            .FirstOrDefault(r => r.Id == id);
+            .Include(i => i.Reservations);
+
+        // if(User.Identity?.IsAuthenticated ?? false)
+        // {
+        //     clothingItemQuery = User.IsInRole(RoleNames.Admin)
+        //         ? clothingItemQuery.Include(i => i.Reservations)
+        //         : clothingItemQuery.Include(i => i.Reservations.Where(r => r.ApplicationUserId == ));
+        // }
+
+        if (User.IsInRole(RoleNames.Admin))
+        {
+            clothingItemQuery = clothingItemQuery.Include(i => i.Reservations);
+        }
+
+        var clothingItem = clothingItemQuery
+            .FirstOrDefault();
 
         if (clothingItem == null)
         {
@@ -178,9 +193,10 @@ public class ClothingItemsController : Controller
             ViewBag.ReturnToDonation = true;
         }
 
+        LoadFormData();
         LoadDonations("Selecciona la donacion");
-        LoadLocations("Selecciona la sede");
-        LoadCategories("Selecciona la categoria");
+        // LoadLocations("Selecciona la sede");
+        // LoadCategories("Selecciona la categoria");
         ViewBag.ReturnToDonation = returnToDonation;
 
         return View("Form", clothingItem);
@@ -276,9 +292,10 @@ public class ClothingItemsController : Controller
             return NotFound();
         }
 
-        LoadDonations("Selecciona la donacion");
-        LoadLocations("Selecciona la sede");
-        LoadCategories("Selecciona la categoria");
+        LoadFormData(clothingItem);
+        // LoadDonations("Selecciona la donacion");
+        // LoadLocations("Selecciona la sede");
+        // LoadCategories("Selecciona la categoria");
         ViewBag.ReturnToDonation = returnToDonation;
 
             return View("Form", clothingItem);
@@ -367,6 +384,18 @@ public class ClothingItemsController : Controller
         LoadStatus("Todos", ((int?)status)?.ToString() ?? "");
         LoadLocations("Todas", locationId?.ToString() ?? "");
         
+    }
+
+    private void LoadFormData(ClothingItem? clothingItem = null)
+    {
+        // TODO: Cargar donaciones
+        LoadCategories("Selecciona la categoria", clothingItem?.CategoryId.ToString() ?? "");
+        // TODO: Cargar tipo de talla
+        LoadColors("Selecciona el color", ((int?)clothingItem?.Color).ToString() ?? "");
+        LoadMaterials("Selecciona el materiañ", ((int?)clothingItem?.Material).ToString() ?? "");
+        LoadConditions("Selecciona el estado", ((int?)clothingItem?.Condition).ToString() ?? "");
+        LoadStatus("Selecciona la disponibilidad", ((int?)clothingItem?.Status).ToString() ?? "");
+        LoadLocations("Selecciona la sede", clothingItem?.LocationId.ToString() ?? "");
     }
 
     private void LoadCategories(string placeHolder = "", string selectedItemId = "")
