@@ -21,48 +21,87 @@ Lo que funciona ahora mismo.
 
 **`ClothingItem`**
 - **Admin:**
-  - Crear prendas.
-  - Editar prendas.
-  - Eliminar prendas.
-  - Validaciones de campos obligatorios: nombre, categoría, sede, materia y tipo de talla.
+  [x] Crear prendas.
+  [x] Editar prendas.
+    [] Cancelar de Crear debe volver al Indice (ahora no hace nada)
+    [] Corregir botón Reservar (llamar al accion de Reservas con el id de la prenda)
+  [x] Eliminar prendas.
+  [] Validaciones de campos obligatorios: nombre, categoría, sede, materia y tipo de talla.
+    [] Validar a mano que Size sea válido acorde a SizeType
+    [] Select de Size dinamico dependiendo de SizeType
 - **Usuario:**
-  - Listar prendas.
-  - Consultar el detalle de las prendas.
+  [x] Listar prendas.
+    [] Colores chips Disponibilidad.
+    [] Ordenación.
+    [] Limpiar filtros.
+    [] Paginación.
+    [] Tarjetas en tabla.
+  [x] Consultar el detalle de las prendas.
 
 **`Categories`**
 - **Anónimo y usuario:**
-  - Listar y consultar las categorías.
+  [] Listar y consultar las categorías.
+    [x] Filltros
+    [x] Paginación
+    [] Ordenación
 - **Admin:**
-  - Crear categorías, con el nombre como campo obligatorio.
-  - Editar categorías.
-  - Eliminar categorías.
+  [x] Crear categorías, con el nombre como campo obligatorio.
+  [x] Editar categorías.
+  [x] Eliminar categorías.
 
 **`Donations`**
 - **Admin:**
   - Consultar donaciones.
   - Crear donaciones.
   - Editar donaciones.
-  - Utilizar los filtros del listado.
+  [x] Paginación
+  [] Ordenación
+    [] Añadir nuevas no ordena bien por nombre
+  [] Utilizar los filtros del listado.
+    [x] Filtrar
+    [] Cambiar texto debajo del título de "Hay X donaciones" a "Se han encontrado X donaciones con este filtro"
 
 **`Location`**
 - **Anónimo y usuario:**
-  - Consultar las oficinas.
-  - Ver el detalle de las oficinas.
+  [x] Consultar las oficinas.
+    [] Ocultar estado
+    [] Añadir a los datos demos oficinas no activas
+    [] Ocultar el filtro de estado, y que solo muestre las activas
+    [] Paginación
+    [] Ordanación
+  [x] Ver el detalle de las oficinas.
 - **Admin:**
-  - Crear oficinas, con nombre, ciudad y dirección como campos obligatorios.
+    [x] Crear oficinas, con nombre, ciudad y dirección como campos obligatorios.
 
 **`Reservation`**
+- **Anonimo**:
+  [x] Sin acceso
 - **Admin:**
-  - Gestión básica de las reservas.
+  [] Listado
+    [] Filtar
+    [] Paginación
+    [] Ordenación
+    [] Colores del chip estado
+  [] Gestión básica de las reservas.
+    [x] Expirar
+    [x] Marcar recogida
 - **Usuario:**
-  - Dispone de la sección de reservas, aunque todavía necesita completar algunos aspectos de visualización y gestión.
+  [x] Solo ve sus reservas
+  [] El usuario no tiene el include de la prenda y no se ve en el listado
+  [x] Dispone de la sección de reservas, aunque todavía necesita completar algunos aspectos de visualización y gestión.
+
+**`Datos demo`**
+[] Cambiar los nombres de los usarios demos que no sean "admin" y "user".
+
 
 ### Pendiente de los CRUD
 
 **`ClothingItem`**
-- Validar que el tipo de talla concuerde con la talla.
-- Traducir los mensajes de error al español.
-- Cambiar la tabla por tarjetas y añadir filtros.
+[] Validar que el tipo de talla concuerde con la talla.
+[x] Traducir los mensajes de error al español.
+[] Cambiar la tabla por tarjetas.
+[x] Añadir filtros.
+[] Filtro para Size.
 
 **`Categories`**
 - Añadir ViewBag.
@@ -176,6 +215,7 @@ Lo que funciona ahora mismo.
 - Ideas tras terminar el MVP.
 - Revisar la posibilidad de editar reservas.
 - Que las reservas caduquen automaticamente
+- ¿Hacer que las prendas tengan imágen obligatoriamente?
 
 ## 8. Dudas, ruegos y preguntas
 

@@ -190,7 +190,7 @@ public class ClothingItemsController : Controller
         if (donationId is not null)
         {
             clothingItem.DonationId = donationId;
-            ViewBag.ReturnToDonation = true;
+            returnToDonation = true;
         }
 
         LoadFormData(clothingItem);
