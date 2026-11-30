@@ -167,21 +167,25 @@
         }
     </tbody>
 </table>
-<!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
-<div class="d-flex align-items-center gap-2 mt-3">
-    <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-sortBy="@ViewBag.sortBy"
-       asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
-       asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
-       class="btn btn-outline-primary @prevDisabled">
-        Anterior
-    </a>
 
-    <span>Página @Model.PageIndex de @Model.TotalPages</span>
+@if (Model.TotalPages > 1) 
+{
+    <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
+    <div class="d-flex align-items-center gap-2 mt-3">
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-sortBy="@ViewBag.sortBy"
+        asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
+        asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
+        class="btn btn-outline-primary @prevDisabled">
+            Anterior
+        </a>
 
-    <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-sortBy="@ViewBag.sortBy"
-       asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
-       asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
-       class="btn btn-outline-primary @nextDisabled">
-        Siguiente
-    </a>
-</div>
+        <span>Página @Model.PageIndex de @Model.TotalPages</span>
+
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-sortBy="@ViewBag.sortBy"
+        asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
+        asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
+        class="btn btn-outline-primary @nextDisabled">
+            Siguiente
+        </a>
+    </div>
+}

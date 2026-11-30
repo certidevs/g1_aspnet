@@ -88,6 +88,9 @@ else
                 }
             </tbody>
         </table>
+    </div>
+    @if (Model.TotalPages > 1) 
+    {
         <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
         <div class="d-flex align-items-center gap-2 mt-3">
             <a asp-action="Index"
@@ -110,5 +113,5 @@ else
                     Siguiente
             </a>
         </div>
-    </div>
+    }
 }
