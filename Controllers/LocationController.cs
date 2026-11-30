@@ -71,7 +71,7 @@ public class LocationController : Controller
 
     // GET /Location/Details/3
     // Muestra una sede con sus prendas y sus donaciones.
-    public IActionResult Details(int id)
+    public IActionResult Details(int id, string? clothingSearch)
     {
         // Include trae también las listas relacionadas (si no, llegarían vacías).
         var location = context.Locations
@@ -84,6 +84,13 @@ public class LocationController : Controller
         if (location == null)
         {
             return NotFound();
+        }
+
+        ViewBag.clothingSearch = clothingSearch;
+
+        if (!string.IsNullOrWhiteSpace(clothingSearch))
+        {
+            location.ClothingItems = location.ClothingItems.Where(c => c.Name.Contains(clothingSearch)).ToList();
         }
 
         return View(location);
