@@ -102,7 +102,7 @@
     <br>
 </dl>
 
-@if(User.Identity?.IsAuthenticated == true)
+@if(User.Identity?.IsAuthenticated ?? false)
 {
     <h2 class="h4 mt-4">Reservas de esta prenda (@Model.Reservations.Count)</h2>
     @if (Model.Reservations.Count == 0)
