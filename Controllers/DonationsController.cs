@@ -23,10 +23,16 @@ namespace G1AspNet.Controllers
             this.context = context;
         }
         // GET: DonationController
+        // para hacer la pagincion, tienes que pasarle el pageNumber y el pageSize
         [Authorize(Roles = RoleNames.Admin)]
         public IActionResult Index(string? search, DateTime? dateFrom,
-    DateTime? dateTo, int? location, string? sortBy, bool descending)
+    DateTime? dateTo, int? location, string? sortBy, bool descending, int pageNumber = 1, int pageSize = 5)
         {
+            // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
+            // son comprobaciones de seguridad
+            pageNumber = pageNumber < 1 ? 1 : pageNumber;
+            pageSize = pageSize < 1 ? 10 : pageSize;
+
             var query = context.Donations.AsQueryable();
 
             if (!string.IsNullOrEmpty(search))
@@ -81,8 +87,12 @@ namespace G1AspNet.Controllers
             {
                 query = query.OrderBy(d => d.DonorName);
             }
-
-            return View(query.ToList());
+            query.ToList();
+            //pasale a la clase paginatedList el resultado de la query y desde ahi se ordena.
+            // Como le devuelves una lista de PaginatedList, cambia el @model en el index de tu pagina o peta
+            var pagedItems =  PaginatedList<Donation>.Create(query, pageNumber, pageSize);
+            return View(pagedItems);
+            //return View(query.ToList());
 
         }
 
