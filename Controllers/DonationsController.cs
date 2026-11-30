@@ -23,7 +23,7 @@ namespace G1AspNet.Controllers
             this.context = context;
         }
         // GET: DonationController
-        // para hacer la pagincion, tienes que pasarle el pageNumber y el pageSize
+        // para hacer la pagincion, tienes que pasarle el pageNumber y el pageSize, aqui es donde le pones el limite de cuanto quieres que salga, por eso puse 5
         [Authorize(Roles = RoleNames.Admin)]
         public IActionResult Index(string? search, DateTime? dateFrom,
     DateTime? dateTo, int? location, string? sortBy, bool descending, int pageNumber = 1, int pageSize = 5)
