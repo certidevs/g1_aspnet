@@ -68,29 +68,29 @@ namespace G1AspNet.Controllers
                 switch (sortBy)
                 {
                     case "name":
-                        query = descending ? query.OrderByDescending(d => d.DonorName) : query.OrderBy(d => d.DonorName);
+                        query = descending ? query.OrderByDescending(d => d.DonorName.ToLower()) : query.OrderBy(d => d.DonorName.ToLower());
                         break;
                     case "date":
                         query = descending ? query.OrderByDescending(d => d.DonatedAt) : query.OrderBy(d => d.DonatedAt);
                         break;
                     case "location":
                         query = descending
-                            ? query.OrderByDescending(d => d.Location == null ? null : d.Location.Name)
-                            : query.OrderBy(d => d.Location == null ? null : d.Location.Name);
+                            ? query.OrderByDescending(d => d.Location == null ? null : d.Location.Name.ToLower())
+                            : query.OrderBy(d => d.Location == null ? null : d.Location.Name.ToLower());
                         break;
                     default:
-                        query = query.OrderBy(d => d.DonorName);
+                        query = query.OrderBy(d => d.DonorName.ToLower());
                         break;
                 }
             }
             else
             {
-                query = query.OrderBy(d => d.DonorName);
+                query = query.OrderBy(d => d.DonorName.ToLower());
             }
             query.ToList();
             //pasale a la clase paginatedList el resultado de la query y desde ahi se ordena.
             // Como le devuelves una lista de PaginatedList, cambia el @model en el index de tu pagina o peta
-            var pagedItems =  PaginatedList<Donation>.Create(query, pageNumber, pageSize);
+            var pagedItems = PaginatedList<Donation>.Create(query, pageNumber, pageSize);
             return View(pagedItems);
             //return View(query.ToList());
 

@@ -59,8 +59,7 @@ Lo que funciona ahora mismo.
   - Crear donaciones.
   - Editar donaciones.
   - [x] Paginación
-  - [] Ordenación
-    - [] Añadir nuevas no ordena bien por nombre
+  - [X] Ordenación
   - [] Utilizar los filtros del listado.
     - [x] Filtrar
     - [] Cambiar texto debajo del título de "Hay X donaciones" a "Se han encontrado X donaciones con este filtro"
@@ -114,7 +113,6 @@ Lo que funciona ahora mismo.
 - Mejorar la navegación entre categorías y prendas.
 
 **`Donations`**
-- Cambiar los botones para disponer de las opciones de editar y eliminar.
 - Permitir volver a la donación después de crear una prenda.
 
 **`Location`**
