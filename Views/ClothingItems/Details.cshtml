@@ -14,7 +14,7 @@
         </span>
         @if (User.Identity?.IsAuthenticated != true)
         {
-            <div class="alert alert-info">
+            <div class="alert alert-info py-2 lh-sm mb-0">
                 <a asp-controller="Account" asp-action="Login">Inicia sesión</a> para reservar esta prenda.
             </div>
         }

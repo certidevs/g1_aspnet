@@ -29,6 +29,9 @@ Lo que funciona ahora mismo.
   - [] Validaciones de campos obligatorios: nombre, categoría, sede, materia y tipo de talla.
     - [] Validar a mano que Size sea válido acorde a SizeType
     - [] Select de Size dinamico dependiendo de SizeType
+  - [] Lógica de negocio en Detalle de prendas
+    - [] Retirar prendas (solo si el estado es disponibles)
+    - [] Recuperar prendas (estado retirada -> disponible)
 - **Usuario:**
   - [x] Listar prendas.
     - [] Colores chips Disponibilidad.
@@ -36,6 +39,7 @@ Lo que funciona ahora mismo.
     - [] Limpiar filtros.
     - [] Paginación.
     - [] Tarjetas en tabla.
+    - [] Filtro de Disponibildad muestra solo "Todos" y "Disponibles"
   - [x] Consultar el detalle de las prendas.
 
 **`Categories`**
