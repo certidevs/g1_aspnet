@@ -23,8 +23,8 @@ Lo que funciona ahora mismo.
 - **Admin:**
   - [x] Crear prendas.
   - [x] Editar prendas.
-    - [] Cancelar de Crear debe volver al Indice (ahora no hace nada)
-    - [] Corregir botón Reservar (llamar al accion de Reservas con el id de la prenda)
+    - [x] Cancelar de Crear debe volver al Indice (ahora no hace nada)
+    - [x] Corregir botón Reservar (llamar al accion de Reservas con el id de la prenda)
   - [x] Eliminar prendas.
   - [] Validaciones de campos obligatorios: nombre, categoría, sede, materia y tipo de talla.
     - [] Validar a mano que Size sea válido acorde a SizeType
@@ -139,7 +139,7 @@ Lo que funciona ahora mismo.
 
 ### Errores
 
-- Error al arrancar debido a...
+[] Corregir el nombre del controlador de sedes a plurar de LocationController a Location**s**Controller
 
 ### Cosas a medias
 
