@@ -8,6 +8,7 @@
         <h1 class="h2 mb-1">Reservas</h1>
         <p class="text-secondary mb-0">Prendas reservadas para entrevistas de trabajo.</p>
     </div>
+
     <a class="btn btn-primary" asp-action="Create">Nueva reserva</a> 
     
     @if (User.IsInRole(RoleNames.Admin))
@@ -19,6 +20,49 @@
 
     
 </div>
+<form method="get" asp-action="Index" class="row g-2 align-items-end mb-3">
+    <div class="col-md-4">
+        <label class="form-label" for="search">Prenda</label>
+        <input class="form-control" id="search" name="search" value="@ViewBag.search" placeholder="Buscar por prenda" />
+    </div>
+    @if (User.IsInRole(RoleNames.Admin))
+    {
+        <div class="col-md-4">
+        <label class="form-label" for="userId">Usuario</label>
+        <select class="form-select" id="userId" name="idUser">
+            <option value="">Todos los usuarios</option>
+
+            
+            @foreach (var u in (List<ApplicationUser>)ViewBag.Users)
+            {
+                <option value="@u.Id" selected="@(u.Id == ViewBag.idUser ? "selected" : null)" >
+                    @(u.DisplayName ?? u.UserName)
+                </option>
+            }
+        </select>
+    </div>    
+            
+
+    }
+    <div class="col-md-4">
+        <label class="form-label" for="pickup">Fecha de recogida</label>
+        <input class="form-control" type="date" id="pickup" 
+            value="@(ViewBag.PickupDate != null ? ((DateTime)ViewBag.PickupDate).ToString("yyyy-MM-dd") : "")" name="pickup"  />
+            <span class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+            <label class="form-label" for="expire">Fecha de caducidad</label>
+            <input class="form-control" type="date" id="expire" 
+            value="@(ViewBag.Expire != null ? ((DateTime)ViewBag.Expire).ToString("yyyy-MM-dd") : "")" name="expire"  />
+            <span class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <button class="btn btn-primary" type="submit">Filtrar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+    </div>
+</form>
+
 
 @if (Model.Count == 0)
 {
@@ -26,6 +70,7 @@
 }
 else
 {
+
     <div class="table-responsive border rounded">
         <table class="table align-middle mb-0">
             <thead>

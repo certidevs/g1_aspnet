@@ -90,7 +90,12 @@ else
                         <td>@Html.DisplayFor(m => item.Material)</td>
                         <td>@Html.DisplayFor(m => item.Condition)</td>
                         <td><span
-                            class="badge @(item.Status == ItemStatus.Available ? "text-bg-success" : "text-bg-secondary")">@Html.DisplayFor(m
+                            class="badge @(item.Status switch {
+                                ItemStatus.Available => "text-bg-success",
+                                ItemStatus.Delivered => "bg-warning text-dark",
+                                ItemStatus.Reserved => "text-bg-secondary",
+                                _ => "bg-danger"
+                            })">@Html.DisplayFor(m
                             => item.Status)</span></td>
                         <td>@item.Location?.Name</td>
                         <td class="text-end">
