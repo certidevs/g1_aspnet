@@ -12,6 +12,7 @@ using G1AspNet.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.Design.Serialization;
 
 
 namespace G1AspNet.Controllers;
@@ -38,27 +39,73 @@ public class ReservationsController : Controller
     };
 
     
-    public IActionResult Index()
+    public IActionResult Index(string? search, string? idUser, DateTime? pickUp, DateTime? expire)
     {
 
+        var reservations = context.Reservations.AsQueryable();
+
+        
+        
         if (User.IsInRole(RoleNames.Admin))
         {
-            var reservations = context.Reservations
+            reservations = reservations
             .Include(r => r.ClothingItem)
             .Include(r => r.ApplicationUser)
-            .OrderBy(r => r.Id)
-            .ToList();
+            .OrderBy(r => r.Id);             
+                
 
-            return View(reservations);
+            if (idUser != null)
+            {
+                
+                reservations.Where(r => r.ApplicationUser!.Id == idUser);
+                ViewBag.idUser = idUser;
+
+            }                             
 
         }
-       
-            var reservationsUser = context.Reservations.
-            Where(r => r.ApplicationUserId == User.GetRequiredUserId())
-            .ToList();
+        else
+        {
+            
+            reservations = context.Reservations.
+            Include(r => r.ClothingItem).
+            Include(r => r.ApplicationUser).
+            Where(r => r.ApplicationUserId == User.GetRequiredUserId());          
 
-            return View(reservationsUser);        
 
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            
+            reservations = reservations.Where(r => r.ClothingItem.Name.ToLower().Contains(search.ToLower().Trim()));
+
+            Console.WriteLine("Pase por aqui");
+
+        }        
+
+        if (pickUp != null)
+        {
+            
+            reservations = reservations.Where(r => r.PickupDate >= pickUp);
+
+        }
+
+        if (expire != null)
+        {
+            
+            reservations = reservations.Where(r => r.ExpiresAt >= expire);
+
+        }
+
+        ViewBag.search = search;
+        
+        ViewBag.PickupDate = pickUp;    
+
+        ViewBag.Expire = expire;
+
+        var reserves = reservations.OrderBy(r => r.ClothingItem.Name).ToList();
+                    
+        return View(reserves);
         
     }
 
