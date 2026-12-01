@@ -39,7 +39,7 @@ public class ReservationsController : Controller
     };
 
     
-    public IActionResult Index(string? search, string? idUser, DateTime? pickUp, DateTime? expire)
+    public async Task<IActionResult> Index(string? search, string? idUser, DateTime? pickUp, DateTime? expire)
     {
 
         var reservations = context.Reservations.AsQueryable();
@@ -52,15 +52,24 @@ public class ReservationsController : Controller
             .Include(r => r.ClothingItem)
             .Include(r => r.ApplicationUser)
             .OrderBy(r => r.Id);             
-                
+            
+            ViewBag.Users = await userManager.Users
+                .OrderBy(u => u.DisplayName)
+                .ToListAsync();
 
-            if (idUser != null)
+            if (!string.IsNullOrWhiteSpace(idUser))
             {
                 
-                reservations.Where(r => r.ApplicationUser!.Id == idUser);
+               
+                reservations = reservations.Where(r => r.ApplicationUser.Id == idUser);
                 ViewBag.idUser = idUser;
 
-            }                             
+                
+
+            }
+                
+
+                                       
 
         }
         else
