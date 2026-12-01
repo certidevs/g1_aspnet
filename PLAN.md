@@ -23,12 +23,15 @@ Lo que funciona ahora mismo.
 - **Admin:**
   - [x] Crear prendas.
   - [x] Editar prendas.
-    - [] Cancelar de Crear debe volver al Indice (ahora no hace nada)
-    - [] Corregir botón Reservar (llamar al accion de Reservas con el id de la prenda)
+    - [x] Cancelar de Crear debe volver al Indice (ahora no hace nada)
+    - [x] Corregir botón Reservar (llamar al accion de Reservas con el id de la prenda)
   - [x] Eliminar prendas.
   - [] Validaciones de campos obligatorios: nombre, categoría, sede, materia y tipo de talla.
     - [] Validar a mano que Size sea válido acorde a SizeType
     - [] Select de Size dinamico dependiendo de SizeType
+  - [] Lógica de negocio en Detalle de prendas
+    - [] Retirar prendas (solo si el estado es disponibles)
+    - [] Recuperar prendas (estado retirada -> disponible)
 - **Usuario:**
   - [x] Listar prendas.
     - [] Colores chips Disponibilidad.
@@ -36,6 +39,7 @@ Lo que funciona ahora mismo.
     - [] Limpiar filtros.
     - [] Paginación.
     - [] Tarjetas en tabla.
+    - [] Filtro de Disponibildad muestra solo "Todos" y "Disponibles"
   - [x] Consultar el detalle de las prendas.
 
 **`Categories`**
@@ -137,7 +141,7 @@ Lo que funciona ahora mismo.
 
 ### Errores
 
-- Error al arrancar debido a...
+[] Corregir el nombre del controlador de sedes a plurar de LocationController a Location**s**Controller
 
 ### Cosas a medias
 

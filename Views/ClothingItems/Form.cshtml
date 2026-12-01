@@ -11,8 +11,11 @@
 </div>
 
 <form asp-action="Save" method="post" class="col-lg-8" enctype="multipart/form-data">
+
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
     <input type="hidden" asp-for="Id" />
+
     <input type="hidden" id="returnToDonation" name="returnToDonation" value="@ViewBag.ReturnToDonation" />
 
     <div class="mb-3">
@@ -84,13 +87,15 @@
         <span class="text-danger" asp-validation-for="Condition"></span>
     </div>
 
-    <div class="mb-3">
+    @* <div class="mb-3">
         <label class="form-label" asp-for="Status">Estado</label>
         <select class="form-select" asp-for="Status" asp-items="Html.GetEnumSelectList<ItemStatus>()">
             <option value="">Selecciona el estado de la prenda</option>
         </select>
         <span class="text-danger" asp-validation-for="Status"></span>
-    </div>
+    </div> *@
+
+    <input type="hidden" asp-for="Status" />
 
     <div>
         <label class="form-label" asp-for="ImageFile">Imagen de la prenda</label>

@@ -12,32 +12,47 @@
                 : "text-bg-secondary")">
             @Html.DisplayFor(m => m.Status)
         </span>
-        @* TODO: Mostrar botón de reservar para rol user *@
-        @if (User.IsInRole(RoleNames.Admin))
-        {
-            <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
-            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
-                  asp-route-donationId="@ViewBag.DonationId" asp-route-returnToDonation="@ViewBag.ReturnToDonation"
-                  onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
-                <button class="btn btn-outline-danger" type="submit">Eliminar</button>
-            </form>
-        }
         @if (User.Identity?.IsAuthenticated != true)
         {
-            <div class="alert alert-info">
+            <div class="alert alert-info py-2 lh-sm mb-0">
                 <a asp-controller="Account" asp-action="Login">Inicia sesión</a> para reservar esta prenda.
             </div>
         }
+        @* Las acciones disposibles para los usuarios logados depende de la disponibilidad actual de la prenda *@
         else if (Model.Status == ItemStatus.Available)
         {
-            <form asp-controller="Reservation" asp-action="Reserve" method="post" class="mb-3">
-                <input type="hidden" name="clothingItemId" value="@Model.Id" />
-                <button class="btn btn-success" type="submit"> Reservar esta prenda</button>
-            </form>
+            @* Solo se puede eliminar una prendra por un usuario admin, mientras no tenga una reserva pendiente *@
+            @if (User.IsInRole(RoleNames.Admin))
+            {
+                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
+                    onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
+                    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                </form>
+            }
+            @* Solo se puede reservar una prenda para los user, mientras la prenda no tenga una reserva pendiente *@
+            else
+            {
+                <form asp-controller="Reservation" asp-action="Reserve" method="post" class="mb-3">
+                    <input type="hidden" name="clothingItemId" value="@Model.Id" />
+                    <button class="btn btn-success" type="submit">Reservar esta prenda</button>
+                </form>
+            }
         }
+        @* Cuando la prenda no está disponible avisa de las acciones que no se pueden hacer dependiendo del tipo de usuario *@
         else
         {
-            <div class="alert alert-secondary">Esta prenda no está disponible ahora mismo.</div>
+            @* Solo se puede eliminar una prendra por un usuario admin, mientras no tenga una reserva pendiente *@
+            @if (User.IsInRole(RoleNames.Admin))
+            {
+                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+                <div class="alert alert-danger py-2 lh-sm mb-0">No se puede eliminar, prestamo en curso.</div>
+            }
+            @* Solo se puede reservar una prenda para los user, mientras la prenda no tenga una reserva pendiente *@
+            else
+            {
+                <div class="alert alert-secondary  py-2 lh-sm mb-0">Esta prenda no está disponible ahora mismo.</div>
+            }
         }
     </div>
 </div>

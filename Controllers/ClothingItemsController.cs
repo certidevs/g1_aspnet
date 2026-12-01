@@ -186,7 +186,7 @@ public class ClothingItemsController : Controller
     public IActionResult Create(int? donationId)
     {
         bool returnToDonation = false;
-        var clothingItem = new ClothingItem { };
+        var clothingItem = new ClothingItem { Status = ItemStatus.Available };
         if (donationId is not null)
         {
             clothingItem.DonationId = donationId;
@@ -297,6 +297,30 @@ public class ClothingItemsController : Controller
             return RedirectToAction("Details", new { id = clothingItem.Id });
 
         }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Retire(int id)
+    {
+        var clothingItem = context.ClothingItems.Find(id);
+        if (clothingItem == null)
+        {
+            return NotFound();
+        }
+
+        if (clothingItem.Status == ItemStatus.Available)
+        {
+            clothingItem.Status = ItemStatus.Retired;
+            context.SaveChanges();
+            TempData["Message"] = "Prenda retirada.";
+        }
+        else
+        {
+            TempData["Error"] = "Solo se pueden retirar las prendas en estado disponible.";
+        }
+
+        return RedirectToAction("Details", new { id = clothingItem.Id });
     }
 
     [Authorize(Roles = RoleNames.Admin)]
