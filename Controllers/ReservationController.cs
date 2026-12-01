@@ -464,7 +464,9 @@ public class ReservationsController : Controller
         {
             ClothingItemId = clothingItemId,
             ApplicationUserId = userId,
-            Status = ReservationStatus.Pending
+            Status = ReservationStatus.Pending,
+            PickupDate = DateTime.Today.AddDays(1),
+            ExpiresAt = DateTime.Today.AddDays(7)
         };
 
         // Cambiar disponibilidad
@@ -476,7 +478,7 @@ public class ReservationsController : Controller
 
         TempData["Message"] = "Prenda reservada correctamente.";
 
-        return RedirectToAction("Details", "ClothingItem",
+        return RedirectToAction("Details", "ClothingItems",
             new { id = clothingItemId });
     }
 
