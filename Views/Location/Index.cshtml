@@ -1,7 +1,12 @@
-﻿@model List<Location>
-    
+﻿@using System.Reflection.Emit
+@model PaginatedList<Location>
+
 @{
     ViewData [ "Title"] = "Localizaciones";
+
+    //Comprobacion para los botones
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
 }
 
 
@@ -90,6 +95,32 @@ else
             </tbody>
         </table>
     </div>
+
+    @if (Model.TotalPages > 1) 
+    {
+        <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
+        <div class="d-flex align-items-center gap-2 mt-3">
+            <a asp-action="Index"
+                asp-route-pageNumber="@(Model.PageIndex - 1)"
+                asp-route-sortBy="@ViewBag.sortBy"
+                asp-route-descending="@ViewBag.descending"
+                asp-route-search="@ViewBag.Search"
+                class="btn btn-outline-primary @prevDisabled">
+                    Anterior
+            </a>
+
+            <span>Página @Model.PageIndex de @Model.TotalPages</span>
+
+            <a asp-action="Index"
+                asp-route-pageNumber="@(Model.PageIndex + 1)"
+                asp-route-sortBy="@ViewBag.sortBy"
+                asp-route-descending="@ViewBag.descending"
+                asp-route-search="@ViewBag.Search"
+                class="btn btn-outline-primary @nextDisabled">
+                    Siguiente
+            </a>
+        </div>
+    }
 }
 
 

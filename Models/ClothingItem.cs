@@ -14,31 +14,49 @@ public class ClothingItem
 
     [StringLength(300, ErrorMessage = "La descripción no puede superar los 300 caracteres.")]
     public string? Description { get; set; }
-    public ClothingColor Color { get; set; }
-    public ClothingMaterial Material { get; set; }
-    public SizeType SizeType { get; set; }
+    
+    [Required(ErrorMessage = "El color es obligatorio.")]
+    public ClothingColor? Color { get; set; }
+    
+    [Required(ErrorMessage = "El material es obligatorio.")]
+    public ClothingMaterial? Material { get; set; }
+    
+    [Required(ErrorMessage = "El tipo de talla es obligatorio.")]
+    public SizeType? SizeType { get; set; }
 
     [Required(ErrorMessage = "La talla es obligatoria")]
     [StringLength(10)]
     public string Size { get; set; } = string.Empty;
 
-    public ItemCondition Condition { get; set; }
+    [Required(ErrorMessage = "El estado es obligatorio.")]
+    public ItemCondition? Condition { get; set; }
 
-    public ItemStatus Status { get; set; }
+    [Required(ErrorMessage = "La disponibilidad es obligatoria.")]
+    public ItemStatus? Status { get; set; }
 
     [StringLength(260, ErrorMessage = "El nombre del fichero no puede superar los 260 caracteres.")]
     public string? ImageFileName { get; set; } // guarda la direccion de la imagen
 
     // N ClothingItem → 1 Category (obligatoria)
-    public int CategoryId { get; set; }
+    [Required(ErrorMessage = "La categoría es obligatoria.")]
+    [Display(Name = "Categoría")]
+    public int? CategoryId { get; set; }
+    [ForeignKey("CategoryId")]
     public Category? Category { get; set; }
 
     // N ClothingItem → 1 Location (obligatoria: dónde está guardada la prenda)
-    public int LocationId { get; set; }
+    [Required(ErrorMessage = "La sede es obligatoria.")]
+    [Display(Name = "Sede")]
+    public int? LocationId { get; set; }
+    
+    [ForeignKey("LocationId")]
     public Location? Location { get; set; }
 
     // N ClothingItem → 0..1 Donation (opcional, por eso int?: la prenda puede no venir de una donación)
+    [Display(Name = "Donación")]
     public int? DonationId { get; set; }
+    
+    [ForeignKey("DonationId")]
     public Donation? Donation { get; set; }
 
     // 1 ClothingItem → N Reservation

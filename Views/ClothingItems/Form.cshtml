@@ -94,13 +94,14 @@
 
     <div>
         <label class="form-label" asp-for="ImageFile">Imagen de la prenda</label>
-
         <input class="form-control" asp-for="ImageFile" type="file" accept="image/*"/>
+        <span class="text-danger" asp-validation-for="ImageFile"></span>
     </div>
-
+    
+    <br/>
 
     <button class="btn btn-primary" type="submit">Guardar</button>
-    <a class="btn btn-outline-secondary">Cancelar</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
     
 </form>
 

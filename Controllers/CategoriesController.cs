@@ -16,8 +16,14 @@ public class CategoriesController : Controller
     }
 
     // Listado de categorías con su número de prendas.
-    public IActionResult Index(string? search, int? cantPrendas)
+    public IActionResult Index(string? search, int? cantPrendas, int pageNumber = 1, int pageSize = 5)
     {
+        // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
+        // son comprobaciones de seguridad
+        pageNumber = pageNumber < 1 ? 1 : pageNumber;
+        pageSize = pageSize < 1 ? 10 : pageSize;
+
+
         var query = context.Categories.AsQueryable();
 
 
@@ -37,8 +43,10 @@ public class CategoriesController : Controller
         ViewBag.cantPrendas = cantPrendas;
 
         // ToList() es lo que ejecuta la consulta en la base de datos.
-        var categories = query.OrderBy(r => r.Name).ToList();
-        return View(categories);
+        query = query.OrderBy(r => r.Name);
+
+        var pagedItems = PaginatedList<Category>.Create(query, pageNumber, pageSize);
+        return View(pagedItems);
     }
 
     // Detalle de una categoría con sus prendas.

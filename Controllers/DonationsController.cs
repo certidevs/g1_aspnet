@@ -23,10 +23,16 @@ namespace G1AspNet.Controllers
             this.context = context;
         }
         // GET: DonationController
+        // para hacer la pagincion, tienes que pasarle el pageNumber y el pageSize, aqui es donde le pones el limite de cuanto quieres que salga, por eso puse 5
         [Authorize(Roles = RoleNames.Admin)]
         public IActionResult Index(string? search, DateTime? dateFrom,
-    DateTime? dateTo, int? location, string? sortBy, bool descending)
+    DateTime? dateTo, int? location, string? sortBy, bool descending, int pageNumber = 1, int pageSize = 5)
         {
+            // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
+            // son comprobaciones de seguridad
+            pageNumber = pageNumber < 1 ? 1 : pageNumber;
+            pageSize = pageSize < 1 ? 10 : pageSize;
+
             var query = context.Donations.AsQueryable();
 
             if (!string.IsNullOrEmpty(search))
@@ -62,27 +68,31 @@ namespace G1AspNet.Controllers
                 switch (sortBy)
                 {
                     case "name":
-                        query = descending ? query.OrderByDescending(d => d.DonorName) : query.OrderBy(d => d.DonorName);
+                        query = descending ? query.OrderByDescending(d => d.DonorName.ToLower()) : query.OrderBy(d => d.DonorName.ToLower());
                         break;
                     case "date":
                         query = descending ? query.OrderByDescending(d => d.DonatedAt) : query.OrderBy(d => d.DonatedAt);
                         break;
                     case "location":
                         query = descending
-                            ? query.OrderByDescending(d => d.Location == null ? null : d.Location.Name)
-                            : query.OrderBy(d => d.Location == null ? null : d.Location.Name);
+                            ? query.OrderByDescending(d => d.Location == null ? null : d.Location.Name.ToLower())
+                            : query.OrderBy(d => d.Location == null ? null : d.Location.Name.ToLower());
                         break;
                     default:
-                        query = query.OrderBy(d => d.DonorName);
+                        query = query.OrderBy(d => d.DonorName.ToLower());
                         break;
                 }
             }
             else
             {
-                query = query.OrderBy(d => d.DonorName);
+                query = query.OrderBy(d => d.DonorName.ToLower());
             }
-
-            return View(query.ToList());
+            query.ToList();
+            //pasale a la clase paginatedList el resultado de la query y desde ahi se ordena.
+            // Como le devuelves una lista de PaginatedList, cambia el @model en el index de tu pagina o peta
+            var pagedItems = PaginatedList<Donation>.Create(query, pageNumber, pageSize);
+            return View(pagedItems);
+            //return View(query.ToList());
 
         }
 

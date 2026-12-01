@@ -64,19 +64,31 @@
 
 <div class="row mt-4">
 
+    
     @* Columna izquierda: Lista de ropa *@
     <div class="col-md-6">
         <h2 class="h4">Lista de ropa</h2>
 
-        @if (Model.ClothingItems.Count == 0)
-        {
-            <p class="text-secondary">
-                No se donó ropa en esta localización.
-            </p>
-        }
-        else
-        {
-            <div class="card p-3">
+        <div class="card p-3">
+
+            @* Barra de búsqueda dentro de la tarjeta *@
+            <form method="get" class="mb-3">
+                <div class="input-group">
+                    <input id="clothingSearch" name="clothingSearch" value="@ViewBag.clothingSearch" class="form-control" placeholder="Buscar prenda..." />
+                    <button type="submit" class="btn btn-outline-primary">
+                        Buscar
+                    </button>
+                </div>
+            </form>
+
+            @if (Model.ClothingItems.Count == 0)
+            {
+                <p class="text-secondary mb-0">
+                    No se encontraron prendas en esta localización.
+                </p>
+            }
+            else
+            {
                 <table class="table table-hover mb-0">
                     <thead>
                         <tr>
@@ -89,8 +101,8 @@
                             <tr>
                                 <td>
                                     <a asp-controller="ClothingItems"
-                                       asp-action="Details"
-                                       asp-route-id="@clothingItem.Id">
+                                    asp-action="Details"
+                                    asp-route-id="@clothingItem.Id">
                                         @clothingItem.Name
                                     </a>
                                 </td>
@@ -98,9 +110,11 @@
                         }
                     </tbody>
                 </table>
-            </div>
-        }
+            }
+        </div>
     </div>
+
+
 
     @* Columna derecha: Lista de donaciones. Lleva nombres de donantes (datos personales): solo para el Admin. *@
     @if (User.IsInRole(RoleNames.Admin))

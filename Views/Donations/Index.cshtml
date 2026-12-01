@@ -1,4 +1,4 @@
-@model List<Donation>
+@model PaginatedList<Donation>
 
 @{
     ViewData["Title"] = "Donaciones";
@@ -6,13 +6,16 @@
     // Preparamos las fechas y el orden una sola vez
     string? dateFromStr = ViewBag.dateFrom != null ? ((DateTime)ViewBag.dateFrom).ToString("yyyy-MM-dd") : null;
     string? dateToStr = ViewBag.dateTo != null ? ((DateTime)ViewBag.dateTo).ToString("yyyy-MM-dd") : null;
+    //Comprobacion para los botones
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
 }
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
     <div>
         <h1 class="fw-bold mb-1">Donaciones</h1>
         <p class="text-secondary mb-0">
-            Hay <strong>@Model.Count</strong> donaciones registradas.
+            Hay <strong>@Model.TotalCount</strong> donaciones registradas.
         </p>
     </div>
 
@@ -164,3 +167,25 @@
         }
     </tbody>
 </table>
+
+@if (Model.TotalPages > 1) 
+{
+    <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
+    <div class="d-flex align-items-center gap-2 mt-3">
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-sortBy="@ViewBag.sortBy"
+        asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
+        asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
+        class="btn btn-outline-primary @prevDisabled">
+            Anterior
+        </a>
+
+        <span>Página @Model.PageIndex de @Model.TotalPages</span>
+
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-sortBy="@ViewBag.sortBy"
+        asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
+        asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
+        class="btn btn-outline-primary @nextDisabled">
+            Siguiente
+        </a>
+    </div>
+}

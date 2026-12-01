@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using G1AspNet.Data;
 using G1AspNet.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 
 namespace G1AspNet.Controllers;
@@ -26,8 +27,14 @@ public class LocationController : Controller
 
     // GET /Location?search=...&city=...
     // Lista las sedes. Los dos parámetros son opcionales y filtran por nombre y por ciudad.
-    public IActionResult Index(string? search, string? city)
+    public IActionResult Index(string? search, string? city, int pageNumber = 1, int pageSize = 5)
     {
+        // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
+        // son comprobaciones de seguridad
+        pageNumber = pageNumber < 1 ? 1 : pageNumber;
+        pageSize = pageSize < 1 ? 10 : pageSize;
+
+
         // AsQueryable() deja la consulta "abierta": todavía no se ha ejecutado,
         // así podemos añadirle filtros (Where) solo si el usuario ha escrito algo.
         var query = context.Locations.AsQueryable();
@@ -55,14 +62,16 @@ public class LocationController : Controller
 
 
         // ToList() es lo que ejecuta la consulta en la base de datos.
-        var locations = query.OrderBy(r => r.Name).ToList();
-        return View(locations);
+        query = query.OrderBy(r => r.Name);
+
+        var pagedItems = PaginatedList<Location>.Create(query, pageNumber, pageSize);
+        return View(pagedItems);
     }
 
 
     // GET /Location/Details/3
     // Muestra una sede con sus prendas y sus donaciones.
-    public IActionResult Details(int id)
+    public IActionResult Details(int id, string? clothingSearch)
     {
         // Include trae también las listas relacionadas (si no, llegarían vacías).
         var location = context.Locations
@@ -75,6 +84,13 @@ public class LocationController : Controller
         if (location == null)
         {
             return NotFound();
+        }
+
+        ViewBag.clothingSearch = clothingSearch;
+
+        if (!string.IsNullOrWhiteSpace(clothingSearch))
+        {
+            location.ClothingItems = location.ClothingItems.Where(c => c.Name.Contains(clothingSearch)).ToList();
         }
 
         return View(location);
