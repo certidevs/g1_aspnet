@@ -16,13 +16,14 @@ using System.ComponentModel.Design.Serialization;
 
 
 namespace G1AspNet.Controllers;
+
 [Authorize]
 public class ReservationsController : Controller
 {
 
     private readonly ApplicationDbContext context;
 
-    private readonly UserManager <ApplicationUser> userManager;
+    private readonly UserManager<ApplicationUser> userManager;
 
     public ReservationsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
     {
@@ -38,84 +39,84 @@ public class ReservationsController : Controller
     ReservationStatus.Confirmed
     };
 
-    
+
     public async Task<IActionResult> Index(string? search, string? idUser, DateTime? pickUp, DateTime? expire)
     {
 
         var reservations = context.Reservations.AsQueryable();
 
-        
-        
+
+
         if (User.IsInRole(RoleNames.Admin))
         {
             reservations = reservations
             .Include(r => r.ClothingItem)
             .Include(r => r.ApplicationUser)
-            .OrderBy(r => r.Id);             
-            
+            .OrderBy(r => r.Id);
+
             ViewBag.Users = await userManager.Users
                 .OrderBy(u => u.DisplayName)
                 .ToListAsync();
 
             if (!string.IsNullOrWhiteSpace(idUser))
             {
-                
-               
+
+
                 reservations = reservations.Where(r => r.ApplicationUser.Id == idUser);
                 ViewBag.idUser = idUser;
 
-                
+
 
             }
-                
 
-                                       
+
+
 
         }
         else
         {
-            
+
             reservations = context.Reservations.
             Include(r => r.ClothingItem).
             Include(r => r.ApplicationUser).
-            Where(r => r.ApplicationUserId == User.GetRequiredUserId());          
+            Where(r => r.ApplicationUserId == User.GetRequiredUserId());
 
 
         }
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            
+
             reservations = reservations.Where(r => r.ClothingItem.Name.ToLower().Contains(search.ToLower().Trim()));
 
             
 
-        }        
+        }
 
         if (pickUp != null)
         {
-            
+
             reservations = reservations.Where(r => r.PickupDate >= pickUp);
 
         }
 
         if (expire != null)
         {
-            
+
             reservations = reservations.Where(r => r.ExpiresAt >= expire);
 
         }
 
         ViewBag.search = search;
-        
-        ViewBag.PickupDate = pickUp;    
+
+        ViewBag.PickupDate = pickUp;
 
         ViewBag.Expire = expire;
 
         var reserves = reservations.OrderBy(r => r.ClothingItem.Name).ToList();
-                    
+
         return View(reserves);
-        
+
     }
 
     public IActionResult Details(int id)
@@ -141,9 +142,9 @@ public class ReservationsController : Controller
 
         if (User.IsInRole(RoleNames.Admin))
         {
-            
-            var users = userManager.GetUsersInRoleAsync(RoleNames.User).Result;     
-                
+
+            var users = userManager.GetUsersInRoleAsync(RoleNames.User).Result;
+
             ViewBag.Users = new SelectList(users.OrderBy(u => u.UserName), "Id", "UserName");
 
         }
@@ -151,23 +152,23 @@ public class ReservationsController : Controller
         {
 
             ViewBag.Users = new SelectList(context.Users.Where(u => u.Id == User.GetRequiredUserId()), "Id", "UserName");
-            
+
 
         }
-        
+
 
         ViewBag.ClothingItems = new SelectList(context.ClothingItems, "Id", "Name");
 
     }
 
-    private void Available (int id)
+    private void Available(int id)
     {
-        
 
-            ClothingItem prenda = context.ClothingItems.
-            FirstOrDefault(p => p.Id == id);
 
-            prenda.Status = ItemStatus.Available;
+        ClothingItem prenda = context.ClothingItems.
+        FirstOrDefault(p => p.Id == id);
+
+        prenda.Status = ItemStatus.Available;
 
 
     }
@@ -176,33 +177,33 @@ public class ReservationsController : Controller
     [Authorize(Roles = RoleNames.Admin)]
     public IActionResult Expire()
     {
-        
+
         var reserves = context.Reservations.
         Where(r => r.ExpiresAt <= DateTime.Today && r.Status != ReservationStatus.Expired).
         ToList();
 
         int vencidas = reserves.Count;
 
-        if  (vencidas == 0)
+        if (vencidas == 0)
         {
-            
+
             TempData["Message"] = "No hubo reservas vencidas";
 
             return RedirectToAction("Index");
 
-        }  
+        }
 
         foreach (Reservation res in reserves)
         {
-            
-            res.Status = ReservationStatus.Expired;        
-            
+
+            res.Status = ReservationStatus.Expired;
+
 
             Available(res.ClothingItemId);
 
-            
 
-            
+
+
 
         }
 
@@ -270,8 +271,8 @@ public class ReservationsController : Controller
         if (expires)
         {
 
-            Available(reserve.ClothingItemId);          
-          
+            Available(reserve.ClothingItemId);
+
         }
 
         bool reservaActiva =
@@ -428,7 +429,58 @@ public class ReservationsController : Controller
 
         return RedirectToAction("Details", new { id });
     }
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize]
+    public IActionResult Reserve(int clothingItemId)
+    {
+        // Buscar la prenda
+        var clothingItem = context.ClothingItems
+            .FirstOrDefault(i => i.Id == clothingItemId);
 
+        if (clothingItem == null)
+        {
+            return NotFound();
+        }
+
+        // Comprobar disponibilidad
+        if (clothingItem.Status != ItemStatus.Available)
+        {
+            TempData["Message"] = "Esta prenda no está disponible.";
+            return RedirectToAction("Details", "ClothingItem",
+                new { id = clothingItemId });
+        }
+
+        // Obtener el usuario conectado
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
+
+        // Crear la reserva
+        var reservation = new Reservation
+        {
+            ClothingItemId = clothingItemId,
+            ApplicationUserId = userId,
+            Status = ReservationStatus.Pending,
+            PickupDate = DateTime.Today.AddDays(1),
+            ExpiresAt = DateTime.Today.AddDays(7)
+        };
+
+        // Cambiar disponibilidad
+        clothingItem.Status = ItemStatus.Reserved;
+
+        context.Reservations.Add(reservation);
+
+        context.SaveChanges();
+
+        TempData["Message"] = "Prenda reservada correctamente.";
+
+        return RedirectToAction("Details", "ClothingItems",
+            new { id = clothingItemId });
+    }
 
     // TODO (issue #17): Create, Edit, Save y Delete con su vista Form (las vistas, en la issue #18)
     // El código ya está escrito aquí abajo, comentado. El modelo que funciona es LocationController.

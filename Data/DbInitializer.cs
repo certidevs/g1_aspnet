@@ -74,7 +74,8 @@ public static class DbInitializer
                 new Category { Name = "Camisetas" },
                 new Category { Name = "Polos" },
                 new Category { Name = "Americanas" },
-                new Category { Name = "Calzado" }
+                new Category { Name = "Calzado" },
+                new Category { Name = "Accesorios" }
                 );
             context.SaveChanges();
         }
@@ -89,11 +90,11 @@ public static class DbInitializer
                 new Location
                 {
                     Name = "Oficina Madrid",
-                    Address = "Calle Serrano 45",
+                    Address = "Calle Principe de Vergara 108",
                     City = "Madrid",
                     PostalCode = "28001",
-                    Phone = "910123456",
-                    OpeningHours = "Lunes a viernes: 9:00-14:00",
+                    Phone = "917004920",
+                    OpeningHours = "Lunes a jueves: 09:00-18:00, Viernes de 09:00-16:00 ",
                     IsActive = true
                 },
                 new Location
