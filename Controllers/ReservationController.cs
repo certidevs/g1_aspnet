@@ -89,7 +89,7 @@ public class ReservationsController : Controller
 
             reservations = reservations.Where(r => r.ClothingItem.Name.ToLower().Contains(search.ToLower().Trim()));
 
-            Console.WriteLine("Pase por aqui");
+            
 
         }
 
