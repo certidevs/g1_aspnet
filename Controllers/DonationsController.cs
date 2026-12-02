@@ -31,7 +31,7 @@ namespace G1AspNet.Controllers
             // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
             // son comprobaciones de seguridad
             pageNumber = pageNumber < 1 ? 1 : pageNumber;
-            pageSize = pageSize < 1 ? 10 : pageSize;
+            pageSize = pageSize < 1 ? 5 : pageSize;
 
             var query = context.Donations.AsQueryable();
 
@@ -87,7 +87,6 @@ namespace G1AspNet.Controllers
             {
                 query = query.OrderBy(d => d.DonorName.ToLower());
             }
-            query.ToList();
             //pasale a la clase paginatedList el resultado de la query y desde ahi se ordena.
             // Como le devuelves una lista de PaginatedList, cambia el @model en el index de tu pagina o peta
             var pagedItems = PaginatedList<Donation>.Create(query, pageNumber, pageSize);

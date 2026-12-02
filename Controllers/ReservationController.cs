@@ -443,11 +443,11 @@ public class ReservationsController : Controller
             return NotFound();
         }
 
-        // Comprobar disponibilidad
+        // Comprobamos aqui tambien por si acaso
         if (clothingItem.Status != ItemStatus.Available)
         {
             TempData["Message"] = "Esta prenda no está disponible.";
-            return RedirectToAction("Details", "ClothingItem",
+            return RedirectToAction("Details", "ClothingItems",
                 new { id = clothingItemId });
         }
 
