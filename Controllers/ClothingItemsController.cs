@@ -189,7 +189,6 @@ public class ClothingItemsController : Controller
         if (donationId is not null)
         {
             clothingItem.DonationId = donationId;
-            returnToDonation = true;
         }
 
         LoadFormData(clothingItem);
@@ -204,7 +203,6 @@ public class ClothingItemsController : Controller
     public async Task<IActionResult> Save(ClothingItem clothingItem, string? returnUrl)
     {
 
-        ModelState.Remove(nameof(returnToDonation));
 
         if (!ModelState.IsValid)
         {
@@ -283,7 +281,6 @@ public class ClothingItemsController : Controller
             context.ClothingItems.Update(clothingItem);
         }
         ;
-        ViewBag.ReturnToDonation = returnToDonation;
         context.SaveChanges();
 
         TempData["Message"] = "Prenda guardada correctamente.";
