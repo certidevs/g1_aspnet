@@ -279,7 +279,7 @@ public class ReservationsController : Controller
         if (cloth.Status == Enums.ItemStatus.Reserved)
         {
 
-            Console.WriteLine("Paso por aqui");
+            
             ModelState.AddModelError(
                     "",
                     "Prenda no disponible.");
@@ -289,7 +289,7 @@ public class ReservationsController : Controller
         }
         else
         {
-            Console.WriteLine("Paso por otro lado");
+            
             cloth.Status = Enums.ItemStatus.Reserved;
 
         }
