@@ -7,7 +7,12 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h2 mb-0">@ViewData["Title"]</h1>
-    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+        @{
+        string? returnUrl = ViewBag.ReturnUrl;
+        var cancelUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ?
+        returnUrl : Url.Action("Index");
+    }
+    <a class="btn btn-outline-secondary" href="@cancelUrl">Cancelar</a>
 </div>
 
 <form asp-action="Save" method="post" class="col-lg-8" enctype="multipart/form-data">
@@ -16,7 +21,7 @@
 
     <input type="hidden" asp-for="Id" />
 
-    <input type="hidden" id="returnToDonation" name="returnToDonation" value="@ViewBag.ReturnToDonation" />
+    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
 
     <div class="mb-3">
         <label class="form-label" asp-for="Name">Nombre</label>
@@ -106,7 +111,12 @@
     <br/>
 
     <button class="btn btn-primary" type="submit">Guardar</button>
-    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    @{
+        string? returnUrl = ViewBag.ReturnUrl;
+        var cancelUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ?
+        returnUrl : Url.Action("Index");
+    }
+    <a class="btn btn-outline-secondary" href="@cancelUrl">Cancelar</a>
     
 </form>
 

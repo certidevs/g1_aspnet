@@ -183,18 +183,16 @@ public class ClothingItemsController : Controller
 
     [Authorize(Roles = RoleNames.Admin)]
     [HttpGet]
-    public IActionResult Create(int? donationId)
+    public IActionResult Create(int? donationId, string? returnUrl )
     {
-        bool returnToDonation = false;
         var clothingItem = new ClothingItem { Status = ItemStatus.Available };
         if (donationId is not null)
         {
             clothingItem.DonationId = donationId;
-            returnToDonation = true;
         }
 
         LoadFormData(clothingItem);
-        ViewBag.ReturnToDonation = returnToDonation;
+        ViewBag.ReturnUrl = returnUrl;
 
         return View("Form", clothingItem);
     }
@@ -202,10 +200,9 @@ public class ClothingItemsController : Controller
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Save(ClothingItem clothingItem, bool returnToDonation = false)
+    public async Task<IActionResult> Save(ClothingItem clothingItem, string? returnUrl)
     {
 
-        ModelState.Remove(nameof(returnToDonation));
 
         if (!ModelState.IsValid)
         {
@@ -229,7 +226,7 @@ public class ClothingItemsController : Controller
 
             // Hay que volver a cargar los desplegables, o el formulario reaparece sin opciones.
             LoadFormData(clothingItem);
-            ViewBag.ReturnToDonation = returnToDonation;
+            ViewBag.ReturnUrl = returnUrl;
             TempData["Error"] = "Error al intentar guardar los datos de la prenda.";
             return View("Form", clothingItem);
         }
@@ -284,19 +281,16 @@ public class ClothingItemsController : Controller
             context.ClothingItems.Update(clothingItem);
         }
         ;
-        ViewBag.ReturnToDonation = returnToDonation;
         context.SaveChanges();
 
         TempData["Message"] = "Prenda guardada correctamente.";
-        if (returnToDonation && clothingItem.DonationId is not null)
+        // El y es para comprobar que la url es local, para que no nos la lien
+        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
-            return RedirectToAction("Details", "Donations", new { id = clothingItem.DonationId });
+            return Redirect(returnUrl);
         }
-        else
-        {
+        
             return RedirectToAction("Details", new { id = clothingItem.Id });
-
-        }
     }
 
     [HttpPost]

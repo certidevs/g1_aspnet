@@ -212,3 +212,50 @@ añadir review a las reservas, aun que sean de mentirilla, decir que se plantea 
 
 hacer el scroll de la pagina de inicio
 eneseñar el modo claro y modo oscuro
+
+
+## 10. Notas Alan
+
+Para los 4 grupos
+
+Primero haced que el flujo principal funcione de punta a punta. Las funciones nuevas, después.
+
+Seguridad: usad [Authorize] y comprobad en el controlador quién es el dueño del dato. Ocultar un botón no basta.
+
+Diseño: listados en tarjetas con imágenes, inicio distinto según el rol y todos los textos en español.
+
+Cada persona se encarga de una parte, sabe explicarla y sube su primer commit antes del miércoles 2.
+
+Subid cambios pequeños y a menudo, y fusionad pronto para evitar conflictos.
+
+Antes del viernes 4, ensayad la demo completa entrando con cada rol.
+
+Grupo 1: Ropero Solidario Lo que ya tenéis: el proyecto compila y arranca con datos de ejemplo, relaciones entre entidades, roles, CRUDs y una home cuidada. Fallos que hay que corregir
+
+Hay acciones de reservas sin [Authorize]: sin iniciar sesión se pueden ver y crear reservas, y un usuario puede quedarse la reserva de otro.
+
+Al reservar desde el formulario la prenda no queda marcada como reservada.
+
+"Expirar" también cambia reservas ya recogidas.
+
+En el listado de reservas del usuario la columna Prenda sale vacía.
+
+Al editar una prenda sin subir foto, se borra la foto que tenía.
+
+Pendiente de terminar
+
+La acción Reserve del botón "Reservar esta prenda" (el botón ya está puesto).
+
+Fotos en las prendas de ejemplo.
+
+Tareas
+
+Toni: reservar en un clic (usuario de la sesión, comprobar que está disponible y marcarla como reservada) y botón para cancelar.
+
+Joel: proteger las reservas, mostrar la prenda en el listado y que "Expirar" afecte solo a las pendientes o confirmadas.
+
+Jordi: arreglar "volver a la donación" (la vista envía 1 y el controlador espera true/false) y fusionar tu rama feat-clothing-item. Después, catálogo en tarjetas y filtros por categoría desde la home.
+
+César: fotos de las prendas: conservarlas al editar, admitir solo imágenes, añadirlas a los datos de ejemplo (ahora .gitignore impide subirlas) y poner una imagen por defecto.
+
+Entre todos: fechas de ejemplo relativas a hoy, revisar textos y pie de página, README con capturas
