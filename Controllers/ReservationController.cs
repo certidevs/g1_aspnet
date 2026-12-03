@@ -180,6 +180,7 @@ public class ReservationsController : Controller
 
         var reserves = context.Reservations.
         Where(r => r.ExpiresAt <= DateTime.Today && r.Status != ReservationStatus.Expired).
+        Where(r => r.Status == ReservationStatus.Pending  || r.Status == ReservationStatus.Confirmed).
         ToList();
 
         int vencidas = reserves.Count;
@@ -267,6 +268,31 @@ public class ReservationsController : Controller
         reserve.Status == Enums.ReservationStatus.Expired;
 
 
+        
+
+        ClothingItem cloth = context.ClothingItems.
+        FirstOrDefault(c => c.Id == reserve.ClothingItemId);
+
+        Console.WriteLine(cloth.Status);
+        
+
+        if (cloth.Status == Enums.ItemStatus.Reserved)
+        {
+
+            Console.WriteLine("Paso por aqui");
+            ModelState.AddModelError(
+                    "",
+                    "Prenda no disponible.");
+
+                    return View("Form", reserve);
+
+        }
+        else
+        {
+            Console.WriteLine("Paso por otro lado");
+            cloth.Status = Enums.ItemStatus.Reserved;
+
+        }
 
         if (expires)
         {
