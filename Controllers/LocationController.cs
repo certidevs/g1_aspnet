@@ -90,7 +90,7 @@ public class LocationController : Controller
 
         if (!string.IsNullOrWhiteSpace(clothingSearch))
         {
-            location.ClothingItems = location.ClothingItems.Where(c => c.Name.Contains(clothingSearch)).ToList();
+            location.ClothingItems = location.ClothingItems.Where(c => c.Name.Contains(clothingSearch.Trim())).ToList();
         }
 
         return View(location);

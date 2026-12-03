@@ -57,65 +57,126 @@
     </div>
 </div>
 
-<dl class="row">
-    <dt class="col-sm-3">Descripción</dt>
-    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Description) ? "Sin descripción" : Model.Description)</dd>
 
-    <dt class="col-sm-3">Categoría</dt>
-    <dd class="col-sm-9">
-        @if (Model.Category != null)
-        {
-            <a asp-controller="Categories" asp-action="Details" asp-route-id="@Model.Category.Id">@Model.Category.Name</a>
-        }
-    </dd>
 
-    <dt class="col-sm-3">Color</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(m => m.Color)</dd>
 
-    <dt class="col-sm-3">Material</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(m => m.Material)</dd>
 
-    <dt class="col-sm-3">Tipo de talla</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(m => m.SizeType)</dd>
+<div class="row mt-4 gx-2">
 
-    <dt class="col-sm-3">Talla</dt>
-    <dd class="col-sm-9">@Model.Size</dd>
+    @* Columna izquierda *@
+    <div class="col-md-8">
+        <dl class="row">
 
-    <dt class="col-sm-3">Condición</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(m => m.Condition)</dd>
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                    ? "Sin descripción"
+                    : Model.Description)
+            </dd>
 
-    <dt class="col-sm-3">Sede</dt>
-    <dd class="col-sm-9">
-        @if (Model.Location != null)
-        {
-            <a asp-controller="Location" asp-action="Details" asp-route-id="@Model.Location.Id">@Model.Location.Name</a>
-        }
-    </dd>
+            <dt class="col-sm-3">Categoría</dt>
+            <dd class="col-sm-9">
+                @if (Model.Category != null)
+                {
+                    <a asp-controller="Categories"
+                       asp-action="Details"
+                       asp-route-id="@Model.Category.Id">
+                        @Model.Category.Name
+                    </a>
+                }
+                else
+                {
+                    <span class="text-secondary">Sin categoría</span>
+                }
+            </dd>
 
-    @* La donación lleva el nombre del donante (dato personal): solo la ve el Admin. *@
-    @if (User.IsInRole(RoleNames.Admin))
-    {
-    <dt class="col-sm-3">Donación</dt>
-    <dd class="col-sm-9">
-        @if (Model.Donation != null)
-        {
-            <a asp-controller="Donations" asp-action="Details" asp-route-id="@Model.Donation.Id">Donación de
-                @Model.Donation.DonorName</a>
-            }
-        else
+            <dt class="col-sm-3">Color</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(m => m.Color)
+            </dd>
+
+            <dt class="col-sm-3">Material</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(m => m.Material)
+            </dd>
+
+            <dt class="col-sm-3">Tipo de talla</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(m => m.SizeType)
+            </dd>
+
+            <dt class="col-sm-3">Talla</dt>
+            <dd class="col-sm-9">
+                @Model.Size
+            </dd>
+
+            <dt class="col-sm-3">Condición</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(m => m.Condition)
+            </dd>
+
+            <dt class="col-sm-3">Sede</dt>
+            <dd class="col-sm-9">
+                @if (Model.Location != null)
+                {
+                    <a asp-controller="Location"
+                       asp-action="Details"
+                       asp-route-id="@Model.Location.Id">
+                        @Model.Location.Name
+                    </a>
+                }
+                else
+                {
+                    <span class="text-secondary">Sin sede</span>
+                }
+            </dd>
+
+            @* El nombre del donante es un dato personal: solo lo ve el Admin. *@
+            @if (User.IsInRole(RoleNames.Admin))
             {
-                <span class="text-secondary">Sin donación</span>
+                <dt class="col-sm-3">Donación</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Donation != null)
+                    {
+                        <a asp-controller="Donations"
+                           asp-action="Details"
+                           asp-route-id="@Model.Donation.Id">
+                            Donación de @Model.Donation.DonorName
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-secondary">Sin donación</span>
+                    }
+                </dd>
             }
-        </dd>
-    }
-    @if (!string.IsNullOrEmpty(Model.ImageFileName))
-    {
-        <label>@Model.ImageFileName</label>
-        <img src="@Model.ImageFileName" alt="@Model.Name" style="width:200px;" />
-        <br>
-    }
-    <br>
-</dl>
+
+        </dl>
+    </div>
+
+
+    @* Columna derecha *@
+    <div class="col-md-4 d-flex">
+        @if (!string.IsNullOrEmpty(Model.ImageFileName))
+        {
+            <img src="@Model.ImageFileName"
+                 alt="@Model.Name"
+                 class="img-fluid rounded"
+                 style="max-width: 200px; 
+                        height: auto;
+                        min-width: 200px;
+                        min-height: 200px;
+                        max-width: 400px;
+                        max-height: 500px;" 
+                 />
+        }
+    </div>
+
+</div>
+
+
+
+
 
 @if(User.Identity?.IsAuthenticated ?? false)
 {
