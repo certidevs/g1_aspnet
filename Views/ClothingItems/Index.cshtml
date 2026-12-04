@@ -32,7 +32,12 @@
             <select class="form-select" name="categoryId" asp-items="ViewBag.Categories"></select>
         </div>
         <div class="col-md">
-            PlaceHolder Select Tallas
+            <label class="form-label" for="sizeType">Tipo talla</label>
+            <select class="form-select" name="sizeType" asp-items="ViewBag.SizeTypes"></select>
+        </div>
+        <div class="col-md">
+            <label class="form-label" for="size">Talla</label>
+            <select class="form-select" name="size" asp-items="ViewBag.Sizes"></select>
         </div>
         <div class="col-md">
             <label class="form-label" for="color">Color</label>
@@ -54,7 +59,16 @@
             <label class="form-label" for="locationId">Sede</label>
             <select class="form-select" name="locationId" asp-items="ViewBag.Locations"></select>
         </div>
-        <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
+        <div class="col-md-auto">
+            <button class="btn btn-primary" type="submit">
+                Buscar
+            </button>
+        </div>
+        <div class="col-md-auto">
+            <a class="btn btn-outline-secondary w-100" asp-action="Index">
+                Limpiar
+            </a>
+        </div>
     </div>
 </form>
 
