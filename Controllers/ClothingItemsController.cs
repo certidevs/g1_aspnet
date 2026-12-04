@@ -24,10 +24,12 @@ public class ClothingItemsController : Controller
         this.environment = environment;
     }
 
-    public IActionResult Index(ClothingColor? color, 
+    public IActionResult Index(SizeType? sizeType,
+        ClothingColor? color, 
         ClothingMaterial? material,
         ItemCondition? condition, 
         ItemStatus? status,
+        int? donationId,
         int? locationId,
         int? categoryId,
         string size = "",
@@ -38,7 +40,7 @@ public class ClothingItemsController : Controller
         int returnToId = 0)
     {
 
-        // Limpiar
+        // Limpiar y comprobar los paramétros de la búqueda
 
         // Conservar la búsqueda tal como la introduce el usuario en el Viewbag antes de limpiarla
         ViewBag.Search = search;
@@ -71,6 +73,11 @@ public class ClothingItemsController : Controller
             ViewBag.CategoryId = categoryId;
         }
 
+        if (sizeType is not null)
+        {
+            query = query.Where(t => t.SizeType == sizeType);
+        }
+
         if (color is not null)
         {
             query = query.Where(i => i.Color == color);
@@ -99,6 +106,11 @@ public class ClothingItemsController : Controller
         if (locationId is not null)
         {
             query = query.Where(i => i.LocationId == locationId);
+        }
+
+        if (donationId is not null)
+        {
+            query = query.Where(i => i.DonationId == donationId);
         }
 
         // Ordenar
@@ -133,13 +145,15 @@ public class ClothingItemsController : Controller
         var clothingItems = query.ToList();
 
         // Options para el formulario de filtrado
-        LoadFilterData(categoryId,
+        LoadFilterLists(categoryId,
+            sizeType,
             // size,
             color,
             material,
             condition,
             status,
-            locationId);
+            locationId,
+            donationId);
 
         // TODO: crear LoadSizes con las tallas de la query
 
@@ -191,7 +205,7 @@ public class ClothingItemsController : Controller
             clothingItem.DonationId = donationId;
         }
 
-        LoadFormData(clothingItem);
+        LoadFormLists(clothingItem);
         ViewBag.ReturnUrl = returnUrl;
 
         return View("Form", clothingItem);
@@ -202,11 +216,8 @@ public class ClothingItemsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(ClothingItem clothingItem, string? returnUrl)
     {
-
-
         if (!ModelState.IsValid)
         {
-
             // Comprobar errores en consola:
             var errores = ModelState
                 .Where(x => x.Value != null && x.Value.Errors.Count > 0)
@@ -225,7 +236,7 @@ public class ClothingItemsController : Controller
             Console.WriteLine("=========================================");
 
             // Hay que volver a cargar los desplegables, o el formulario reaparece sin opciones.
-            LoadFormData(clothingItem);
+            LoadFormLists(clothingItem);
             ViewBag.ReturnUrl = returnUrl;
             TempData["Error"] = "Error al intentar guardar los datos de la prenda.";
             return View("Form", clothingItem);
@@ -327,7 +338,7 @@ public class ClothingItemsController : Controller
             return NotFound();
         }
 
-        LoadFormData(clothingItem);
+        LoadFormLists(clothingItem);
         ViewBag.ReturnToDonation = returnToDonation;
 
         return View("Form", clothingItem);
@@ -399,30 +410,37 @@ public class ClothingItemsController : Controller
         }
     }
 
-    private void LoadFilterData (
+    private void LoadFilterLists (
         int? categoryId,
+        SizeType? sizeType,
         // str? size,
         ClothingColor? color,
         ClothingMaterial? material,
         ItemCondition? condition,
         ItemStatus? status,
-        int? locationId)
+        int? locationId,
+        int? donationId)
     {
-        LoadCategories("Todas", categoryId?.ToString() ?? "");
+        if (User.IsInRole(RoleNames.Admin))
+        {
+            LoadDonations("Todas", donationId?.ToString() ?? "");
+        }
+        LoadCategories("Todas", categoryId?.ToString() ?? "");        
+        LoadSizeTypes("Todos", ((int?)sizeType)?.ToString() ?? "");
         // TODO: cargar tallas
         LoadColors("Todos", ((int?)color)?.ToString() ?? "");
         LoadMaterials("Todos", ((int?)material)?.ToString() ?? "");
         LoadConditions("Todos", ((int?)condition)?.ToString() ?? "");
         LoadStatus("Todos", ((int?)status)?.ToString() ?? "");
         LoadLocations("Todas", locationId?.ToString() ?? "");
-        
     }
 
-    private void LoadFormData(ClothingItem? clothingItem = null)
+    private void LoadFormLists(ClothingItem? clothingItem = null)
     {
         LoadDonations("Selecciona la donacion", clothingItem?.DonationId.ToString() ?? "");
         LoadCategories("Selecciona la categoria", clothingItem?.CategoryId.ToString() ?? "");
-        // TODO: Cargar tipo de talla
+        LoadSizeTypes("Selecciona el tipo de talla", ((int?)clothingItem?.SizeType).ToString() ?? "");
+        // TODO: cargar talla
         LoadColors("Selecciona el color", ((int?)clothingItem?.Color).ToString() ?? "");
         LoadMaterials("Selecciona el materiañ", ((int?)clothingItem?.Material).ToString() ?? "");
         LoadConditions("Selecciona el estado", ((int?)clothingItem?.Condition).ToString() ?? "");
@@ -443,6 +461,35 @@ public class ClothingItemsController : Controller
         };
         
         ViewBag.Categories = new SelectList(categories, "Id", "Name", selectedItemId)
+            .Prepend(placeholderOption);
+    }
+
+    private void LoadSizeTypes(string placeHolder = "", string selectedItemId = "")
+    {
+        var sizeTypes = Enum.GetValues(typeof(SizeType))
+            .Cast<SizeType>()
+            .Select(t => {
+                var attributes = t.GetType()
+                    .GetMember(t.ToString())
+                    .FirstOrDefault()?
+                    .GetCustomAttributes(typeof(DisplayAttribute), false);
+                
+                var displayAttribute = attributes?.FirstOrDefault() as DisplayAttribute;
+
+                return new SelectListItem
+                {
+                    Value = ((int)t).ToString(),
+                    Text = displayAttribute != null ? displayAttribute.GetName() : t.ToString()
+                };
+            });
+
+         var placeholderOption = new SelectListItem
+        {
+            Value = "",
+            Text = placeHolder,
+        };
+
+        ViewBag.SizeTypes = new SelectList(sizeTypes, "Value", "Text", selectedItemId)
             .Prepend(placeholderOption);
     }
 
