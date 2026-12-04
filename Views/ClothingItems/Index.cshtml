@@ -59,6 +59,13 @@
             <label class="form-label" for="locationId">Sede</label>
             <select class="form-select" name="locationId" asp-items="ViewBag.Locations"></select>
         </div>
+        @if (User.IsInRole(RoleNames.Admin))
+        {
+            <div class="col-md">
+                <label class="form-label" for="donationId">Donación</label>
+                <select class="form-select" name="donationId" asp-items="ViewBag.Donations"></select>
+        </div>
+        }
         <div class="col-md-auto">
             <button class="btn btn-primary" type="submit">
                 Buscar
@@ -112,6 +119,13 @@ else
                             })">@Html.DisplayFor(m
                             => item.Status)</span></td>
                         <td>@item.Location?.Name</td>
+                        @if (User.IsInRole(RoleNames.Admin))
+                        {
+                            <td>@(item.Donation is not null
+                                ? $"{item.Donation!.DonorName} ({item.Donation!.Location!.Name} {item.Donation!.DonatedAt.ToString("dd-MM-yyyy")})"
+                                : "n/a")
+                                </td>
+                        }
                         <td class="text-end">
                             @if (User.IsInRole(RoleNames.Admin))
                             {
