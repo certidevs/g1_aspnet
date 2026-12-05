@@ -1,6 +1,15 @@
 @model List<Reservation>
 @{
     ViewData["Title"] = "Reservas";
+    string BadgeClass(ReservationStatus status) => status switch
+    {
+        ReservationStatus.Pending   => "text-bg-warning",
+        ReservationStatus.Confirmed => "text-bg-primary",
+        ReservationStatus.PickedUp  => "text-bg-success",
+        ReservationStatus.Cancelled => "text-bg-secondary",
+        ReservationStatus.Expired   => "text-bg-danger",
+        _                           => "text-bg-light"
+    };
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -89,7 +98,7 @@ else
                             
                             <td>@(reservation.ApplicationUser?.DisplayName ?? reservation.ApplicationUser?.UserName)</td>
                         }
-                        <td><span class="badge text-bg-secondary">@Html.DisplayFor(m => reservation.Status)</span></td>
+                        <td><span class="badge @BadgeClass(reservation.Status)">@Html.DisplayFor(m => reservation.Status)</span></td>
                         <td>@reservation.PickupDate.ToString("dd/MM/yyyy")</td>
                         <td>@reservation.ExpiresAt.ToString("dd/MM/yyyy")</td>
                         <td class="text-end">
