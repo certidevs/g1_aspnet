@@ -20,6 +20,17 @@
     </div>
 </div>
 
+@* TODO: Borrar prueba *@
+<div>
+    Prueba: <br />
+    @* @ViewBag.SizesLists *@
+    @* @foreach (var option in ViewBag.SizesLists[""])
+    {
+        <span>@option.Value</span><span>(</span><span>@option.Selected</span><span>): </span><span>@option.Text</span>
+        <br/>
+    } *@
+</div>
+
 <form method="get" class="card card-body mb-4">
     <div class="row g-2 align-items-end">
         <div class="col-md">
