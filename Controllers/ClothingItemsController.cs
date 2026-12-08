@@ -153,8 +153,6 @@ public class ClothingItemsController : Controller
             locationId,
             donationId);
 
-        // TODO: crear LoadSizes con las tallas de la query
-
         return View(clothingItems);
     }
 
@@ -169,6 +167,7 @@ public class ClothingItemsController : Controller
             .Include(i => i.Donation)
             .Include(i => i.Reservations);
 
+        // TODO: Incluir las reservas del usuario logado?
         // if(User.Identity?.IsAuthenticated ?? false)
         // {
         //     clothingItemQuery = User.IsInRole(RoleNames.Admin)
@@ -425,7 +424,6 @@ public class ClothingItemsController : Controller
         }
         LoadCategories("Todas", categoryId?.ToString() ?? "");        
         LoadSizeTypes("Todos", ((int?)sizeType)?.ToString() ?? "");
-        // TODO: cargar tallas
         LoadSizes("Selecciona primero el tipo de talla", ((int?)sizeType)?.ToString() ?? "", "Todas", size ?? "");
         LoadColors("Todos", ((int?)color)?.ToString() ?? "");
         LoadMaterials("Todos", ((int?)material)?.ToString() ?? "");
