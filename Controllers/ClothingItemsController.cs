@@ -492,7 +492,10 @@ public class ClothingItemsController : Controller
             .Prepend(placeholderOption);
     }
 
-    // Variables para tallas
+    // Valores calcualados y constantes para gestionar los valores de Size
+
+    private static int sizeTypesAmount = Enum.GetNames(typeof(SizeType)).Length;
+
     private static int numericStart = 32;
     private static int numericEnd = 60;
     private static int numericRange = numericEnd - numericStart + 1;
@@ -518,33 +521,35 @@ public class ClothingItemsController : Controller
         string selectedItemId = ""
         )
     {
-        // Se recogen todas las listas en un diccionario para pasarlas
-        // todas a la ViewBag para que la vista las pase a JavaScript, 
-        // y elegir la lista que se debe devolver ya cargada
-        var sizesLists = new Dictionary<string, string[]>();
-        sizesLists[((int)SizeType.Numeric).ToString()] = numericSizes;
-        sizesLists[((int)SizeType.Letter).ToString()] = letterSizes;
-        sizesLists[((int)SizeType.Shoe).ToString()] = shoeSizes;
+        // Se crea un array con los arrays de valores válidos para Size
+        // para cada SizeTipe.
+        // Debe ser un array sencillopara facilitar su paso al entorno cliente.
+
+        string[][] sizesLists = new string[sizeTypesAmount][];
+
+        // Se coloca cada lista creada en su lugar del sizesList
+        foreach (int type in Enum.GetValues<SizeType>())
+        {
+            sizesLists[type] = type switch
+            {
+                (int)SizeType.Numeric => numericSizes,
+                (int)SizeType.Letter => letterSizes,
+                (int)SizeType.Shoe => shoeSizes,
+                _ => []
+            };
+        }
         
-        // Se cargan las lista y los placeholder en la ViewBag para que 
-        // el JavaScript pueda generarlas en el cliente
-        ViewBag.SizesLists = sizesLists;
-        ViewBag.NoSizeTypePlaceholder = typePlaceholder;
-        ViewBag.SizePlaceholder = placeholder;
+        // Se intenta conviertir selectedTypeId a int en selectedType
+        // y averiguar si está en rango para tener una lista de tallas
+        bool validSizeType = int.TryParse(selectedTypeId, out int selectedType) 
+            & selectedType >= 0 
+            & selectedType < sizesLists.Length;
 
-        // Se comprueba si selectedTypeId es valido con las listas existentes
-        bool validSizeType = sizesLists.ContainsKey(selectedTypeId);
-
-        // Se elige y asigna la lista según el SizeType ya seleccionado,
-        // o una lista vacia si SizeType no tiene lista
+        // Se elige la lista de Sizes que va cargada de entrada
+        // acorde a selectedType
         string[] sizes = validSizeType
-            ? sizesLists[selectedTypeId] 
+            ? sizesLists[selectedType] 
             : [];
-
-        // Se comprueba si la talla es correcta para la lista de sizeType
-        // TODO: borrar la que no toca
-        // bool validSize = selectedItemId == "" | sizes.Contains(selectedItemId);
-        // bool validSize = sizes.Contains(selectedItemId);
 
         // Se crea el placeholder acorde
         var placeholderOption = new SelectListItem
@@ -556,73 +561,17 @@ public class ClothingItemsController : Controller
         };
 
         // Se crea la lista a partir del lista array correcta,
-        //      si la talla es correcta se pasa la talla
-        //      y se le pone el placeholder
+        // si la talla es correcta se pasa la talla
+        // y se le pone el placeholder
         ViewBag.Sizes = new SelectList(sizes, sizes.Contains(selectedItemId) ? selectedItemId : "")
             .Prepend(placeholderOption);
 
-        // TODO: borrar
-        // Se crea un diccionario con clave tipo string para poder almacenar 
-        // de manera estructurada las listas.
-        // Se elige que la clave sea tipo string para poder recoger el caso 
-        // en que el SizeType no está seleccionado, ya que 
-        // no se admite null como clave.
-        // La string vacia "" será la clave para SizeType sin valor.
-        // El resto de claves será el valor int del enum como string.
+        // Se cargan las lista y los placeholder en la ViewBag para que 
+        // el JavaScript pueda generarlas en el cliente
+        ViewBag.SizesLists = sizesLists;
+        ViewBag.NoSizeTypePlaceholder = typePlaceholder;
+        ViewBag.SizePlaceholder = placeholder;
 
-        // Se cargan las lista y los placeholder en la ViewBag
-        // ViewBag.SizesLists = new Dictionary<string, string[]>();
-
-        // Antes de crear las SelectList definitivas se crean como un array = string
-
-        // int numericStart = 32;
-        // int numericEnd = 60;
-        // int numericRange = numericEnd - numericStart + 1;
-
-        // int shoeStart = 35;
-        // int shoeEnd = 46;
-        // int shoeRange = shoeEnd - shoeStart + 1;
-
-        // string[] noType = new string[] { typePlaceholder };
-        // string[] numericSizes = [ placeholder, .. Enumerable.Range(numericStart, numericRange).Select(n => n.ToString()) ];
-        // string[] letterSizes = new string[] { placeholder, "XS", "M", "L", "XL", "XXL" };
-        // string[] shoeSizes = [ placeholder, .. Enumerable.Range(shoeStart, shoeRange).Select(n => n.ToString()) ];
-
-        // string[] numericSizes = [ .. Enumerable.Range(numericStart, numericRange).Select(n => n.ToString()) ];
-        // string[] letterSizes = new string[] { "XS", "M", "L", "XL", "XXL" };
-        // string[] shoeSizes = [ .. Enumerable.Range(shoeStart, shoeRange).Select(n => n.ToString()) ];
-
-        // var typePlaceholderItem = new SelectListItem { Text = typePlaceholder, Value = "" };
-        // var placeholderItem = new SelectListItem { Text = placeholder, Value = "" };
-
-        // // Lista sin SizeTypeSeleccionado
-        // ViewBag.SizesLists[""] = new SelectList(new[] { typePlaceholderItem }, "Value", "Text");
-
-
-        // // Se recorre la lista de SizeType creando sus listas
-        // foreach (SizeType type in Enum.GetValues<SizeType>())
-        // {
-        //     string typeString = ((int) type ).ToString();
-        //     switch (type)
-        //     {
-        //         case SizeType.Numeric:
-        //             ViewBag.SizesLists[typeString] = new SelectList(numericSizes, selectedTypeId == typeString ? selectedItemId  : "" );
-        //             break;
-        //         case SizeType.Letter:
-        //             ViewBag.SizesLists[typeString] = new SelectList(letterSizes, selectedTypeId == typeString ? selectedItemId  : "" );
-        //             break;
-        //         case SizeType.Shoe:
-        //             ViewBag.SizesLists[typeString] = new SelectList(shoeSizes, selectedTypeId == typeString ? selectedItemId  : "" );
-        //             break;
-        //     }
-
-        //     // ViewBag.SizesLists[((int) type).ToString()] = type switch
-        //     // {
-        //     //   SizeType.Letter =>  
-        //     // };
-            
-        // }
-        
     }
 
     private void LoadColors (string placeholder = "", string selectedItemId = "")
