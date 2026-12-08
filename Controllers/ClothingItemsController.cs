@@ -529,7 +529,7 @@ public class ClothingItemsController : Controller
         // Se cargan las lista y los placeholder en la ViewBag para que 
         // el JavaScript pueda generarlas en el cliente
         ViewBag.SizesLists = sizesLists;
-        ViewBag.NoTypeSizePlaceholder = typePlaceholder;
+        ViewBag.NoSizeTypePlaceholder = typePlaceholder;
         ViewBag.SizePlaceholder = placeholder;
 
         // Se comprueba si selectedTypeId es valido con las listas existentes

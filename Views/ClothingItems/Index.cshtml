@@ -204,6 +204,37 @@ else
         }
     </div>
 
+@section Scripts {
+    <script>
+        @* Paso de los datos al entorno cliente *@
+        // Valores válidos en el servidor
+        @* const SIZES_LISTS = @ViewBag.SizesLists; *@
+
+        // Placeholder establecidos
+        const NO_SIZE_TYPE_PLACEHOLDER = "@ViewBag.NoSizeTypePlaceholder";
+        const SIZE_PLACEHOLDER = "@ViewBag.SizePlaceholder";
+
+        // Localizar los campos del formulario
+        const sizeTypeSelect = document.querySelector('select[name="sizeType"]');
+        const sizeSelect = document.querySelector('select[name="size"]');
+
+        // Actualizar el select de Size cuando cambie el valor de SizeType
+        if (sizeTypeSelect && sizeSelect) {
+
+            sizeTypeSelect.addEventListener('change', (event) => {
+
+                const sizeType = sizeTypeSelect.value;
+
+                @* TODO: Borrar prueba *@
+                console.log("Se activa el evento al cambiar el SizeType");
+                console.log("Valor actual de SizeType: " + sizeType)
+
+            });
+        }
+
+
+    </script>
+}
 
 @* TODO: Borrar tabla *@
     @* <div class="table-responsive border rounded">
