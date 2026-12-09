@@ -4,6 +4,7 @@ namespace G1AspNet.Controllers;
 
 public class ImageController
 {
+    // metodo para guardar una imagen
     public async static Task<string?> SaveImage (IWebHostEnvironment environment, IFormFile? imageFile)
     {
         if (imageFile != null && imageFile.Length > 0)
@@ -11,7 +12,7 @@ public class ImageController
             // saca la ubicación de las imagenes
             string carpeta = Path.Combine(
                 environment.WebRootPath,
-                "images/clothingItems"
+                "images/dataBaseImages"
             );
 
             // crea las carpetas si no existen
@@ -21,6 +22,7 @@ public class ImageController
             string extension = Path.GetExtension(imageFile.FileName);
             string nombreArchivo = $"{Guid.NewGuid()}{extension}";
 
+            // genera la ruta del archivo
             string rutaCompleta = Path.Combine(
                 carpeta,
                 nombreArchivo
@@ -33,15 +35,17 @@ public class ImageController
             }
 
             // devuelve la ruta en la base de datos
-            return $"/images/clothingItems/{nombreArchivo}";
+            return $"/images/dataBaseImages/{nombreArchivo}";
         }
 
         return null;
     }
 
 
+    // metodo para eliminar una imagen
     public static void DeleteImage(IWebHostEnvironment environment, string? imageFileName)
     {
+        // si el string esta vacio, devuelve
         if (string.IsNullOrEmpty(imageFileName))
             return;
 
@@ -57,7 +61,7 @@ public class ImageController
         // Comprobar que el archivo existe
         if (System.IO.File.Exists(fullPath))
         {
-            System.IO.File.Delete(fullPath);
+            System.IO.File.Delete(fullPath); // borra
         }
     }
 }

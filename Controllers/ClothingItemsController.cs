@@ -335,11 +335,10 @@ public class ClothingItemsController : Controller
             });
         }
 
+
         // eliminación de la imagen si contiene una relacionada
-        if (clothingItem.ImageFileName != null)
-        {
-            DeleteImage(clothingItem.ImageFileName);
-        }
+        ImageController.DeleteImage(environment, clothingItem.ImageFileName);
+
 
         // Se elimina la prenda de la base de datos, pero el objeto clothingItem sigue en RAM y se puede consultar sus mnétodos antes de que desapareca con el return
         context.ClothingItems.Remove(clothingItem);
@@ -357,28 +356,7 @@ public class ClothingItemsController : Controller
         }
     }
 
-    [Authorize(Roles = RoleNames.Admin)]
-    [HttpPost]
-    private void DeleteImage(string? imageFileName)
-    {
-        if (string.IsNullOrEmpty(imageFileName))
-            return;
 
-        // Obtener la ruta física de wwwroot
-        string webRoot = environment.WebRootPath;
-
-        // Convertir la ruta relativa en ruta física
-        string relativePath = imageFileName.TrimStart('/')
-            .Replace('/', Path.DirectorySeparatorChar);
-
-        string fullPath = Path.Combine(webRoot, relativePath);
-
-        // Comprobar que el archivo existe
-        if (System.IO.File.Exists(fullPath))
-        {
-            System.IO.File.Delete(fullPath);
-        }
-    }
 
     private void LoadFilterLists (
         int? categoryId,

@@ -9,10 +9,12 @@ namespace G1AspNet.Controllers;
 public class CategoriesController : Controller
 {
     private readonly ApplicationDbContext context;
+    private readonly IWebHostEnvironment environment;
 
-    public CategoriesController(ApplicationDbContext context)
+    public CategoriesController(ApplicationDbContext context, IWebHostEnvironment environment)
     {
         this.context = context;
+        this.environment = environment;
     }
 
     // Listado de categorías con su número de prendas.
@@ -104,7 +106,7 @@ public class CategoriesController : Controller
     // Recibe el formulario. Id == 0 es una categoría nueva; Id > 0 es una que se edita.
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
-    public IActionResult Save(Category category)
+    public async Task<IActionResult> Save(Category category)
     {
         // Si falla alguna validación ([Required], [StringLength]...), volvemos al formulario.
         if (!ModelState.IsValid)
@@ -123,6 +125,20 @@ public class CategoriesController : Controller
         }
 
         category.Name = name;
+
+        // detectar si ya habia una imagen antes
+        Category? actual = await context.Categories.AsNoTracking().FirstOrDefaultAsync(x => x.Id == category.Id);
+        if (actual != null)
+        {
+            if (actual.ImageFileName != category.ImageFileName)
+            {
+                ImageController.DeleteImage(environment, actual.ImageFileName);
+            }
+        }
+
+        // guardado de imagenes
+        category.ImageFileName = await ImageController.SaveImage(environment, category.ImageFile);
+
 
         if (category.Id == 0)
         {
@@ -161,6 +177,9 @@ public class CategoriesController : Controller
             TempData["Error"] = "No se puede eliminar la categoría: tiene prendas.";
             return RedirectToAction("Details", new { id });
         }
+
+        // eliminación de la imagen si contiene una relacionada
+        ImageController.DeleteImage(environment, category.ImageFileName);
 
         context.Categories.Remove(category);
         context.SaveChanges();
