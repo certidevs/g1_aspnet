@@ -18,7 +18,7 @@ public class CategoriesController : Controller
     }
 
     // Listado de categorías con su número de prendas.
-    public IActionResult Index(string? search, int? cantPrendas, int pageNumber = 1, int pageSize = 5)
+    public IActionResult Index(string? search, int? cantPrendas, int pageNumber = 1, int pageSize = 9)
     {
         // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
         // son comprobaciones de seguridad
