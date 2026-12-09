@@ -218,7 +218,7 @@ public class ReservationsController : Controller
     }
 
     [HttpGet]
-    public IActionResult Create()
+    public IActionResult Create(int? clothingItemId)
     {
 
         var reservation = new Reservation

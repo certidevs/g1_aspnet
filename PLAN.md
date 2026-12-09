@@ -259,3 +259,28 @@ Jordi: arreglar "volver a la donación" (la vista envía 1 y el controlador espe
 César: fotos de las prendas: conservarlas al editar, admitir solo imágenes, añadirlas a los datos de ejemplo (ahora .gitignore impide subirlas) y poner una imagen por defecto.
 
 Entre todos: fechas de ejemplo relativas a hoy, revisar textos y pie de página, README con capturas
+
+NOTAS ALAN 2
+Grupo 1: Ropero Solidario (CorporaDress)
+Ya funciona: reservar en un clic, marcar la recogida y liberar las caducadas.
+Lo más importante
+
+    Fotos: ninguna prenda tiene. Poned fotos en todas, una imagen por defecto y el catálogo en tarjetas.
+
+    El usuario normal ve en "Nueva reserva" los campos Usuario, Estado y Caduca el, y en el detalle de prenda las reservas de esa prenda. Eso es solo para el admin: el usuario reserva desde "Reservar esta prenda" y puede cancelar.
+
+    El admin no puede editar ni confirmar una reserva activa: sale "Prenda no disponible".
+
+    Las reservas de ejemplo caducan entre el 4 y el 7 de diciembre: el día de la demo saldrán caducadas.
+
+Tareas
+
+    Toni: botones Cancelar (usuario) y Confirmar (admin); "Marcar como recogida" solo en pendientes o confirmadas. Fechas de ejemplo relativas a hoy y donantes con nombres realistas.
+
+    Joel: formulario de reserva según el rol (el usuario sin Usuario, Estado ni caducidad; "Nueva reserva" y "Eliminar" solo para el admin) y que el admin pueda editar una reserva activa. Estados de colores y "Reserva de Americana gris" en vez de "Reserva 3".
+
+    Jordi: catálogo en tarjetas con foto. Arreglar o quitar los desplegables de talla, que salen vacíos. "Volver a la donación" da 404. Reservas del detalle de prenda solo para el admin.
+
+    César: fotos en todas las prendas (ojo, .gitignore excluye su carpeta), imagen por defecto y que no se borre al editar. Sedes: "Localizaciones" → "Sedes", título repetido y tildes.
+
+    Entre todos: pie y favicon de CorporaDress; quitad de la home y del README las devoluciones si no las hacéis.

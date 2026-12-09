@@ -1,67 +1,75 @@
 @model List<Reservation>
 @{
     ViewData["Title"] = "Reservas";
+    string BadgeClass(ReservationStatus status) => status switch
+    {
+        ReservationStatus.Pending => "text-bg-warning",
+        ReservationStatus.Confirmed => "text-bg-primary",
+        ReservationStatus.PickedUp => "text-bg-success",
+        ReservationStatus.Cancelled => "text-bg-secondary",
+        ReservationStatus.Expired => "text-bg-danger",
+        _ => "text-bg-light"
+    };
 }
-
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <h1 class="h2 mb-1">Reservas</h1>
         <p class="text-secondary mb-0">Prendas reservadas para entrevistas de trabajo.</p>
     </div>
 
-    <a class="btn btn-primary" asp-action="Create">Nueva reserva</a> 
-    
-    @if (User.IsInRole(RoleNames.Admin))
-                                    {
-    <form asp-action="Expire" method="post" class="d-inline">
-        <button class="btn btn-sm btn-outline-danger" type="submit">Expirar </button>
-    </form>
-    }
+    <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-primary" asp-action="Create">Nueva reserva</a>
 
-    
+        @if (User.IsInRole(RoleNames.Admin))
+        {
+            <form asp-action="Expire" method="post" class="m-0"
+                  onsubmit="return confirm('¿Marcar como expiradas todas las reservas vencidas?');">
+                <button class="btn btn-outline-danger" type="submit">Expirar vencidas</button>
+            </form>
+        }
+    </div>
 </div>
-<form method="get" asp-action="Index" class="row g-2 align-items-end mb-3">
-    <div class="col-md-4">
-        <label class="form-label" for="search">Prenda</label>
-        <input class="form-control" id="search" name="search" value="@ViewBag.search" placeholder="Buscar por prenda" />
-    </div>
-    @if (User.IsInRole(RoleNames.Admin))
-    {
-        <div class="col-md-4">
-        <label class="form-label" for="userId">Usuario</label>
-        <select class="form-select" id="userId" name="idUser">
-            <option value="">Todos los usuarios</option>
+<div class="card card-body mb-4">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-12 col-md-6 col-lg">
+            <label class="form-label" for="search">Prenda</label>
+            <input class="form-control" id="search" name="search" value="@ViewBag.search" placeholder="Buscar por prenda" />
+        </div>
 
-            
-            @foreach (var u in (List<ApplicationUser>)ViewBag.Users)
-            {
-                <option value="@u.Id" selected="@(u.Id == ViewBag.idUser ? "selected" : null)" >
-                    @(u.DisplayName ?? u.UserName)
-                </option>
-            }
-        </select>
-    </div>    
-            
+        @if (User.IsInRole(RoleNames.Admin))
+        {
+            <div class="col-12 col-md-6 col-lg">
+                <label class="form-label" for="userId">Usuario</label>
+                <select class="form-select" id="userId" name="idUser">
+                    <option value="">Todos los usuarios</option>
+                    @foreach (var u in (List<ApplicationUser>)ViewBag.Users)
+                    {
+                        <option value="@u.Id" selected="@(u.Id == ViewBag.idUser ? "selected" : null)">
+                            @(u.DisplayName ?? u.UserName)
+                        </option>
+                    }
+                </select>
+            </div>
+        }
 
-    }
-    <div class="col-md-4">
-        <label class="form-label" for="pickup">Fecha de recogida</label>
-        <input class="form-control" type="date" id="pickup" 
-            value="@(ViewBag.PickupDate != null ? ((DateTime)ViewBag.PickupDate).ToString("yyyy-MM-dd") : "")" name="pickup"  />
-            <span class="text-danger"></span>
-    </div>
-    <div class="col-md-4">
+        <div class="col-12 col-md-6 col-lg">
+            <label class="form-label" for="pickup">Fecha de recogida</label>
+            <input class="form-control" type="date" id="pickup" name="pickup"
+                   value="@(ViewBag.PickupDate != null ? ((DateTime)ViewBag.PickupDate).ToString("yyyy-MM-dd") : "")" />
+        </div>
+
+        <div class="col-12 col-md-6 col-lg">
             <label class="form-label" for="expire">Fecha de caducidad</label>
-            <input class="form-control" type="date" id="expire" 
-            value="@(ViewBag.Expire != null ? ((DateTime)ViewBag.Expire).ToString("yyyy-MM-dd") : "")" name="expire"  />
-            <span class="text-danger"></span>
-    </div>
+            <input class="form-control" type="date" id="expire" name="expire"
+                   value="@(ViewBag.Expire != null ? ((DateTime)ViewBag.Expire).ToString("yyyy-MM-dd") : "")" />
+        </div>
 
-    <div class="col-md-3">
-        <button class="btn btn-primary" type="submit">Filtrar</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
-    </div>
-</form>
+        <div class="col-12 col-lg-auto d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Filtrar</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+        </div>
+    </form>
+</div>
 
 
 @if (Model.Count == 0)
@@ -74,30 +82,39 @@ else
     <div class="table-responsive border rounded">
         <table class="table align-middle mb-0">
             <thead>
-                <tr><th>Prenda</th>
-                @if (User.IsInRole(RoleNames.Admin)){
-                   <th>Usuario</th>     
+                <tr>
+                    <th>Prenda</th>
+                    @if (User.IsInRole(RoleNames.Admin))
+                    {
+                        <th>Usuario</th>
                     }
-                <th>Estado</th><th>Recogida</th><th>Caduca</th><th></th></tr>
+                    <th>Estado</th>
+                    <th>Recogida</th>
+                    <th>Caduca</th>
+                    <th></th>
+                </tr>
             </thead>
             <tbody>
                 @foreach (var reservation in Model)
                 {
                     <tr>
                         <td class="fw-semibold">@reservation.ClothingItem?.Name</td>
-                        @if (User.IsInRole(RoleNames.Admin)){
+                        @if (User.IsInRole(RoleNames.Admin))
+                        {
                             
                             <td>@(reservation.ApplicationUser?.DisplayName ?? reservation.ApplicationUser?.UserName)</td>
                         }
-                        <td><span class="badge text-bg-secondary">@Html.DisplayFor(m => reservation.Status)</span></td>
+                        <td><span class="badge @BadgeClass(reservation.Status)">@Html.DisplayFor(m => reservation.Status)</span>
+                        </td>
                         <td>@reservation.PickupDate.ToString("dd/MM/yyyy")</td>
                         <td>@reservation.ExpiresAt.ToString("dd/MM/yyyy")</td>
                         <td class="text-end">
-                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@reservation.Id">Ver</a>
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details"
+                               asp-route-id="@reservation.Id">Ver</a>
                             <form asp-action="Delete" asp-route-id="@reservation.Id" method="post" class="d-inline"
-                            onsubmit="return confirm('¿Seguro que quieres eliminar esta reserva?');">
-                            <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
-                        </form> 
+                                  onsubmit="return confirm('¿Seguro que quieres eliminar esta reserva?');">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                            </form>
                         </td>
                     </tr>
                 }

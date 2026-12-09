@@ -20,6 +20,17 @@
     </div>
 </div>
 
+@* TODO: Borrar prueba *@
+<div>
+    Prueba: <br />
+    @* @ViewBag.SizesLists *@
+    @* @foreach (var option in ViewBag.SizesLists[""])
+    {
+        <span>@option.Value</span><span>(</span><span>@option.Selected</span><span>): </span><span>@option.Text</span>
+        <br/>
+    } *@
+</div>
+
 <form method="get" class="card card-body mb-4">
     <div class="row g-2 align-items-end">
         <div class="col-md">
@@ -32,7 +43,12 @@
             <select class="form-select" name="categoryId" asp-items="ViewBag.Categories"></select>
         </div>
         <div class="col-md">
-            PlaceHolder Select Tallas
+            <label class="form-label" for="sizeType">Tipo talla</label>
+            <select class="form-select" name="sizeType" asp-items="ViewBag.SizeTypes"></select>
+        </div>
+        <div class="col-md">
+            <label class="form-label" for="size">Talla</label>
+            <select class="form-select" name="size" asp-items="ViewBag.Sizes"></select>
         </div>
         <div class="col-md">
             <label class="form-label" for="color">Color</label>
@@ -54,7 +70,23 @@
             <label class="form-label" for="locationId">Sede</label>
             <select class="form-select" name="locationId" asp-items="ViewBag.Locations"></select>
         </div>
-        <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
+        @if (User.IsInRole(RoleNames.Admin))
+        {
+            <div class="col-md">
+                <label class="form-label" for="donationId">Donación</label>
+                <select class="form-select" name="donationId" asp-items="ViewBag.Donations"></select>
+        </div>
+        }
+        <div class="col-md-auto">
+            <button class="btn btn-primary" type="submit">
+                Buscar
+            </button>
+        </div>
+        <div class="col-md-auto">
+            <a class="btn btn-outline-secondary w-100" asp-action="Index">
+                Limpiar
+            </a>
+        </div>
     </div>
 </form>
 
@@ -64,7 +96,132 @@
 }
 else
 {
-    <div class="table-responsive border rounded">
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    @* Cabecera con la foto o nombre de título *@
+                    @* TODO: crear el estilo especifico para tarjeta *@
+                    @* <a asp-action="Details" asp-route-id="@item.Id"> *@
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+                                @* @item.Name *@
+                            </h5>
+                            <h6 class="card-subtitle mb-3 text-body-secondary">@item.Category?.Name</h6>
+                            <h6 class="card-subtitle mb-3 text-body-secondary">@item.Location?.Name</h6>
+                            <div>
+                                <span
+                                class="badge @(item.Status switch {
+                                    ItemStatus.Available => "text-bg-success",
+                                    ItemStatus.Delivered => "bg-warning text-dark",
+                                    ItemStatus.Reserved => "text-bg-secondary",
+                                    _ => "bg-danger"
+                                })">
+                                    @Html.DisplayFor(m => item.Status)
+                                </span>
+                                <span>
+                                    @Html.DisplayFor(m => item.Condition)
+                                </span>
+                            </div>
+                            <div>
+                                <span>
+                                    Talla: 
+                                    @Html.DisplayFor(m => item.SizeType) -
+                                    @Html.DisplayFor(m => item.Size)
+                                </span>
+                                <span>
+                                    Color: 
+                                    @Html.DisplayFor(m => item.Color)
+                                </span>
+                            </div>
+                                @if (User.IsInRole(RoleNames.Admin))
+                            {
+                                <div>
+                                    Donación de origen: 
+                                    @(item.Donation is not null
+                                        ? $"{item.Donation!.DonorName} ({item.Donation!.Location!.Name} {item.Donation!.DonatedAt.ToString("dd-MM-yyyy")})"
+                                        : "n/a")
+                                </div>
+                            }
+                            <p>@item.Description</p>
+                        </div>
+                    @* </a> *@
+                    <div class="card-footer d-flex gap-2">
+                        
+                        @if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <div class="alert alert-info py-2 lh-sm mb-0">
+                                @* TODO: Elegir y borrar *@
+                                @* <a asp-controller="Account" asp-action="Login">Inicia sesión</a> para reservar esta prenda. *@
+                                Inicia sesión para reservar esta prenda.
+                            </div>
+                        }
+                        @* Las acciones disposibles para los usuarios logados depende de la disponibilidad actual de la prenda *@
+                        else if (item.Status == ItemStatus.Available)
+                        {
+                            @* Solo se puede eliminar una prendra por un usuario admin, mientras no tenga una reserva pendiente *@
+                            @if (User.IsInRole(RoleNames.Admin))
+                            {
+                                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                    onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
+                                    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                                </form>
+                                <a class="btn btn-primary" asp-controller="Reservations" asp-action="Create" asp-route-clothingItemId="@item.Id">Reservar</a>
+                            }
+                            @* Solo se puede reservar una prenda para los user, mientras la prenda no tenga una reserva pendiente *@
+                            else
+                            {
+                                @* TODO: añadir el id de la prenda a crear reserva *@
+                                <form asp-controller="Reservations" asp-action="Create" method="get" class="mb-3">
+                                    <input type="hidden" name="clothingItemId" value="@item.Id" />
+                                    <button class="btn btn-success" type="submit">Reservar</button>
+                                </form>
+                            }
+                        }
+                        @* Cuando la prenda no está disponible avisa de las acciones que no se pueden hacer dependiendo del tipo de usuario *@
+                        else
+                        {
+                            @* Solo se puede eliminar una prendra por un usuario admin, mientras no tenga una reserva pendiente *@
+                            @if (User.IsInRole(RoleNames.Admin))
+                            {
+                                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                <div class="alert alert-danger py-2 lh-sm mb-0">No se puede eliminar, prestamo en curso.</div>
+                            }
+                            @* Solo se puede reservar una prenda para los user, mientras la prenda no tenga una reserva pendiente *@
+                            else
+                            {
+                                <div class="alert alert-secondary  py-2 lh-sm mb-0">Esta prenda no está disponible ahora mismo.</div>
+                            }
+                        }
+                        
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+@section Scripts {
+    <script src="~/js/selectUpdater.js" asp-append-version="true"></script>
+    <script>
+        @* Paso de los datos al entorno cliente *@
+        // Valores válidos en el servidor
+        const SIZES_LISTS =  @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.SizesLists));
+        // Placeholders establecidos
+        const NO_SIZE_TYPE_PLACEHOLDER = "@ViewBag.NoSizeTypePlaceholder";
+        const SIZE_PLACEHOLDER = "@ViewBag.SizePlaceholder";
+
+        document.querySelector('select[name="sizeType"]')?.addEventListener('change', () => {
+            updateSlaveSelect('sizeType', 'size', SIZES_LISTS, NO_SIZE_TYPE_PLACEHOLDER, SIZE_PLACEHOLDER);
+        });
+    </script>
+}
+
+@* TODO: Borrar tabla *@
+    @* <div class="table-responsive border rounded">
         <table class="table align-middle mb-0">
             <thead>
                 <tr>
@@ -89,15 +246,24 @@ else
                         <td>@Html.DisplayFor(m => item.Color)</td>
                         <td>@Html.DisplayFor(m => item.Material)</td>
                         <td>@Html.DisplayFor(m => item.Condition)</td>
-                        <td><span
+                        <td>
+                            <span
                             class="badge @(item.Status switch {
                                 ItemStatus.Available => "text-bg-success",
                                 ItemStatus.Delivered => "bg-warning text-dark",
                                 ItemStatus.Reserved => "text-bg-secondary",
                                 _ => "bg-danger"
                             })">@Html.DisplayFor(m
-                            => item.Status)</span></td>
+                            => item.Status)</span>
+                        </td>
                         <td>@item.Location?.Name</td>
+                        @if (User.IsInRole(RoleNames.Admin))
+                        {
+                            <td>@(item.Donation is not null
+                                ? $"{item.Donation!.DonorName} ({item.Donation!.Location!.Name} {item.Donation!.DonatedAt.ToString("dd-MM-yyyy")})"
+                                : "n/a")
+                                </td>
+                        }
                         <td class="text-end">
                             @if (User.IsInRole(RoleNames.Admin))
                             {
@@ -113,4 +279,5 @@ else
             </tbody>
         </table>
     </div>
+     *@
 }

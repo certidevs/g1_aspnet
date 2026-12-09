@@ -13,8 +13,8 @@ public static class DbInitializer
         var context = services.GetRequiredService<ApplicationDbContext>();
         // Proyecto de clase sin migraciones: la base se borra y se vuelve a crear
         // desde las entidades en cada arranque (como create-drop con H2 en Spring).
-        context.Database.EnsureDeleted();
-        context.Database.EnsureCreated();
+        await context.Database.EnsureDeletedAsync();
+        await context.Database.EnsureCreatedAsync();
 
         var configuration = services.GetRequiredService<IConfiguration>();
         if (!configuration.GetValue("SeedData:Enabled", true))
@@ -31,14 +31,14 @@ public static class DbInitializer
             userManager,
             username: "admin",
             email: "admin@g1.local",
-            displayName: "Administrador",
+            displayName: "Ezequiel Ochoa",
             password: "Admin123!",
             role: RoleNames.Admin);
         await EnsureUserAsync(
             userManager,
             username: "user",
             email: "user@g1.local",
-            displayName: "Usuario de demo",
+            displayName: "Mirian Neira",
             password: "User123!",
             role: RoleNames.User);
         await EnsureUserAsync(
@@ -48,7 +48,6 @@ public static class DbInitializer
             displayName: "María García",
             password: "User123!",
             role: RoleNames.User);
-
         await EnsureUserAsync(
             userManager,
             username: "user3",
@@ -56,7 +55,6 @@ public static class DbInitializer
             displayName: "Carlos López",
             password: "User123!",
             role: RoleNames.User);
-
         await EnsureUserAsync(
             userManager,
             username: "user4",
@@ -65,19 +63,50 @@ public static class DbInitializer
             password: "User123!",
             role: RoleNames.User);
 
-        // Crear Categories demo
-        if (!context.Categories.Any())
+        // -----------------------------------------
+        // 1. CATEGORÍAS
+        // -----------------------------------------
+
+        if (!await context.Categories.AnyAsync())
         {
             context.Categories.AddRange(
-                new Category { Name = "Pantalones" },
-                new Category { Name = "Camisas" },
-                new Category { Name = "Camisetas" },
-                new Category { Name = "Polos" },
-                new Category { Name = "Americanas" },
-                new Category { Name = "Calzado" },
-                new Category { Name = "Accesorios" }
-                );
-            context.SaveChanges();
+                new Category
+                {
+                    Name = "Pantalones",
+                    Description = "Pantalones de vestir y formales para entrevistas y trabajo de oficina."
+                },
+                new Category
+                {
+                    Name = "Camisas",
+                    Description = "Camisas de manga larga o corta, clásicas y de vestir."
+                },
+                new Category
+                {
+                    Name = "Camisetas",
+                    Description = "Camisetas básicas de manga corta para el día a día."
+                },
+                new Category
+                {
+                    Name = "Polos",
+                    Description = "Polos de estilo profesional informal, ideales para entornos de oficina relajados."
+                },
+                new Category
+                {
+                    Name = "Americanas",
+                    Description = "Americanas y chaquetas de traje para entrevistas, reuniones y ocasiones formales."
+                },
+                new Category
+                {
+                    Name = "Calzado",
+                    Description = "Zapatos formales y de vestir en buen estado."
+                },
+                new Category
+                {
+                    Name = "Accesorios",
+                    Description = "Complementos como cinturones, corbatas y bufandas para completar el conjunto."
+                }
+            );
+            await context.SaveChangesAsync();
         }
 
         // -----------------------------------------
@@ -94,7 +123,7 @@ public static class DbInitializer
                     City = "Madrid",
                     PostalCode = "28001",
                     Phone = "917004920",
-                    OpeningHours = "Lunes a jueves: 09:00-18:00, Viernes de 09:00-16:00 ",
+                    OpeningHours = "Lunes a jueves: 09:00-18:00, Viernes de 09:00-16:00",
                     IsActive = true
                 },
                 new Location
@@ -104,7 +133,7 @@ public static class DbInitializer
                     City = "Barcelona",
                     PostalCode = "08008",
                     Phone = "930123456",
-                    OpeningHours = "Lunes a viernes: 9:00-14:00",
+                    OpeningHours = "Lunes a viernes: 09:00-14:00",
                     IsActive = true
                 },
                 new Location
@@ -114,7 +143,7 @@ public static class DbInitializer
                     City = "Valencia",
                     PostalCode = "46004",
                     Phone = "960123456",
-                    OpeningHours = "Lunes a viernes: 9:00-14:00",
+                    OpeningHours = "Lunes a viernes: 09:00-14:00",
                     IsActive = true
                 }
             );
@@ -128,10 +157,9 @@ public static class DbInitializer
 
         if (!await context.Donations.AnyAsync())
         {
-
-            var madrid = context.Locations.First(l => l.Name == "Oficina Madrid");
-            var barcelona = context.Locations.First(l => l.Name == "Oficina Barcelona");
-            var valencia = context.Locations.First(l => l.Name == "Oficina Valencia");
+            var madrid = await context.Locations.SingleAsync(l => l.Name == "Oficina Madrid");
+            var barcelona = await context.Locations.SingleAsync(l => l.Name == "Oficina Barcelona");
+            var valencia = await context.Locations.SingleAsync(l => l.Name == "Oficina Valencia");
 
             context.Donations.AddRange(
                 new Donation
@@ -145,71 +173,71 @@ public static class DbInitializer
                 new Donation
                 {
                     DonorName = "Alan Sastre",
-                    DonorEmail = "Alan@certidevs.com",
+                    DonorEmail = "alan.sastre@example.com",
                     DonatedAt = new DateTime(2026, 3, 3),
                     Notes = "Ropa de oficina en buen estado",
                     Location = valencia
                 },
                 new Donation
                 {
-                    DonorName = "Elena Nito Del Bosque",
-                    DonorEmail = "ElenaBosque@example.com",
+                    DonorName = "Elena Del Bosque",
+                    DonorEmail = "elena.delbosque@example.com",
                     DonatedAt = new DateTime(2026, 1, 1),
                     Notes = "Donación de ropa formal",
                     Location = madrid
                 },
                 new Donation
                 {
-                    DonorName = "Maria Mucha Gracia",
-                    DonorEmail = "MariaGraciosilla@comicos.com",
+                    DonorName = "María García",
+                    DonorEmail = "maria.garcia@example.com",
                     DonatedAt = new DateTime(2026, 4, 4),
                     Notes = "Ropa de oficina, revisar",
                     Location = madrid
                 },
                 new Donation
                 {
-                    DonorName = "Luz Cuesta Mucho",
-                    DonorEmail = "Iluminada73@example.com",
+                    DonorName = "Lucía Cuesta",
+                    DonorEmail = "lucia.cuesta@example.com",
                     DonatedAt = new DateTime(2026, 5, 5),
-                    Notes = "Dona ropa variada, Hay prendas que no valen, llevarlas a cruz roja",
+                    Notes = "Dona ropa variada, hay prendas que no valen, llevarlas a Cruz Roja",
                     Location = barcelona
                 },
                 new Donation
                 {
-                    DonorName = "Armando Bronca Segura",
-                    DonorEmail = "Cabreadito@example.com",
+                    DonorName = "Armando Segura",
+                    DonorEmail = "armando.segura@example.com",
                     DonatedAt = new DateTime(2026, 6, 6),
                     Notes = "Ropa en perfecto estado",
                     Location = valencia
                 },
                 new Donation
                 {
-                    DonorName = "Dolores Fuertes de Barriga",
-                    DonorEmail = "LaDolo93@example.com",
+                    DonorName = "Dolores Barriga",
+                    DonorEmail = "dolores.barriga@example.com",
                     DonatedAt = new DateTime(2026, 7, 7),
                     Notes = "Casi todo en perfecto estado, una chaqueta hay que mandarla a remendar",
                     Location = madrid
                 },
                 new Donation
                 {
-                    DonorName = "Elsa Pato",
-                    DonorEmail = "LaDeFrozen@example.com",
+                    DonorName = "Elsa Paterna",
+                    DonorEmail = "elsa.paterna@example.com",
                     DonatedAt = new DateTime(2026, 8, 8),
-                    Notes = "Ropa principalmente blanca y azul, toda recien salida de la lavanderia, directa al armario",
+                    Notes = "Ropa principalmente blanca y azul, toda recién salida de la lavandería, directa al armario",
                     Location = barcelona
                 },
                 new Donation
                 {
-                    DonorName = "Mario Neta",
-                    DonorEmail = "MarioN@TitiriterosAnonimos.com",
+                    DonorName = "Mario Netas",
+                    DonorEmail = "mario.netas@example.com",
                     DonatedAt = new DateTime(2026, 9, 9),
-                    Notes = "Ropa en perfecto estado, se le ha colado un traje de muñeco, llamar para devolverselo",
+                    Notes = "Ropa en perfecto estado, se le ha colado un traje de muñeco, llamar para devolvérselo",
                     Location = valencia
                 },
                 new Donation
                 {
-                    DonorName = "Susana Oria",
-                    DonorEmail = "Susan@VeganosUnidos.com",
+                    DonorName = "Susana Ortega",
+                    DonorEmail = "susana.ortega@example.com",
                     DonatedAt = new DateTime(2026, 10, 10),
                     Notes = "Ropa bastante gastada, revisar",
                     Location = madrid
@@ -274,17 +302,18 @@ public static class DbInitializer
             var calzado = await context.Categories.SingleAsync(c => c.Name == "Calzado");
             var polos = await context.Categories.SingleAsync(c => c.Name == "Polos");
             var camisetas = await context.Categories.SingleAsync(c => c.Name == "Camisetas");
+            var accesorios = await context.Categories.SingleAsync(c => c.Name == "Accesorios");
 
             var donacionMaria = await context.Donations.SingleAsync(d => d.DonorName == "Maria del Olmo");
             var donacionAlan = await context.Donations.SingleAsync(d => d.DonorName == "Alan Sastre");
-            var donacionElena = await context.Donations.SingleAsync(d => d.DonorName == "Elena Nito Del Bosque");
-            var donacionMariaGracia = await context.Donations.SingleAsync(d => d.DonorName == "Maria Mucha Gracia");
-            var donacionLuz = await context.Donations.SingleAsync(d => d.DonorName == "Luz Cuesta Mucho");
-            var donacionArmando = await context.Donations.SingleAsync(d => d.DonorName == "Armando Bronca Segura");
-            var donacionDolores = await context.Donations.SingleAsync(d => d.DonorName == "Dolores Fuertes de Barriga");
-            var donacionElsa = await context.Donations.SingleAsync(d => d.DonorName == "Elsa Pato");
-            var donacionMario = await context.Donations.SingleAsync(d => d.DonorName == "Mario Neta");
-            var donacionSusana = await context.Donations.SingleAsync(d => d.DonorName == "Susana Oria");
+            var donacionElena = await context.Donations.SingleAsync(d => d.DonorName == "Elena Del Bosque");
+            var donacionMariaGracia = await context.Donations.SingleAsync(d => d.DonorName == "María García");
+            var donacionLuz = await context.Donations.SingleAsync(d => d.DonorName == "Lucía Cuesta");
+            var donacionArmando = await context.Donations.SingleAsync(d => d.DonorName == "Armando Segura");
+            var donacionDolores = await context.Donations.SingleAsync(d => d.DonorName == "Dolores Barriga");
+            var donacionElsa = await context.Donations.SingleAsync(d => d.DonorName == "Elsa Paterna");
+            var donacionMario = await context.Donations.SingleAsync(d => d.DonorName == "Mario Netas");
+            var donacionSusana = await context.Donations.SingleAsync(d => d.DonorName == "Susana Ortega");
             var donacionClara = await context.Donations.SingleAsync(d => d.DonorName == "Clara Montes");
             var donacionRoberto = await context.Donations.SingleAsync(d => d.DonorName == "Roberto Vidal");
             var donacionLaura = await context.Donations.SingleAsync(d => d.DonorName == "Laura Campos");
@@ -613,50 +642,80 @@ public static class DbInitializer
                     Category = camisas,
                     Location = madrid,
                     Donation = donacionSusana
+                },
+
+                // ---- Accesorios ----
+                new ClothingItem
+                {
+                    Name = "Cinturón de cuero negro",
+                    Description = "Cinturón de vestir de piel con hebilla plateada.",
+                    Color = ClothingColor.Black,
+                    Material = ClothingMaterial.Leather,
+                    SizeType = SizeType.Numeric,
+                    Size = "95",
+                    Condition = ItemCondition.Good,
+                    Status = ItemStatus.Available,
+                    Category = accesorios,
+                    Location = madrid,
+                    Donation = donacionDaniel
+                },
+                new ClothingItem
+                {
+                    Name = "Corbata azul",
+                    Description = "Corbata lisa para entrevistas y reuniones formales.",
+                    Color = ClothingColor.Blue,
+                    Material = ClothingMaterial.Polyester,
+                    SizeType = SizeType.Letter,
+                    Size = "M",
+                    Condition = ItemCondition.LikeNew,
+                    Status = ItemStatus.Available,
+                    Category = accesorios,
+                    Location = barcelona,
+                    Donation = donacionRoberto
+                },
+                new ClothingItem
+                {
+                    Name = "Bufanda gris de lana",
+                    Description = "Bufanda de lana suave, perfecta para el invierno.",
+                    Color = ClothingColor.Grey,
+                    Material = ClothingMaterial.Wool,
+                    SizeType = SizeType.Letter,
+                    Size = "M",
+                    Condition = ItemCondition.Good,
+                    Status = ItemStatus.Available,
+                    Category = accesorios,
+                    Location = valencia,
+                    Donation = donacionLaura
                 }
             );
 
             await context.SaveChangesAsync();
         }
+
         // -----------------------------------------
         // 5. RESERVAS
         // -----------------------------------------
-
-
+        // Fechas relativas a hoy para que siempre haya reservas vencidas
+        // (para probar Expire()) y vigentes, sin importar cuándo se arranque la app.
 
         if (!await context.Reservations.AnyAsync())
         {
+            var hoy = DateTime.Today;
+
             var demoUser = await userManager.FindByNameAsync("user");
             var demoUser2 = await userManager.FindByNameAsync("user2");
             var demoUser3 = await userManager.FindByNameAsync("user3");
             var demoUser4 = await userManager.FindByNameAsync("user4");
 
-            var camisaBlanca = await context.ClothingItems
-            .SingleAsync(i => i.Name == "Camisa blanca");
-
-            var pantalonNegro = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Pantalón negro");
-
-            var americanaGris = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Americana gris");
-
-            var poloBlanco = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Polo blanco");
-
-            var americanaNegra = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Americana negra de Roberto");
-
-            var camisetaGris = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Camiseta gris");
-
-            var camisaAzulMarino = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Camisa azul marino de Elena");
-
-            var pantalonGris = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Pantalón gris");
-
-            var zapatosVestir = await context.ClothingItems
-                .SingleAsync(i => i.Name == "Zapatos de vestir");
+            var camisaBlanca = await context.ClothingItems.SingleAsync(i => i.Name == "Camisa blanca");
+            var pantalonNegro = await context.ClothingItems.SingleAsync(i => i.Name == "Pantalón negro");
+            var americanaGris = await context.ClothingItems.SingleAsync(i => i.Name == "Americana gris");
+            var poloBlanco = await context.ClothingItems.SingleAsync(i => i.Name == "Polo blanco");
+            var americanaNegra = await context.ClothingItems.SingleAsync(i => i.Name == "Americana negra de Roberto");
+            var camisetaGris = await context.ClothingItems.SingleAsync(i => i.Name == "Camiseta gris");
+            var camisaAzulMarino = await context.ClothingItems.SingleAsync(i => i.Name == "Camisa azul marino de Elena");
+            var pantalonGris = await context.ClothingItems.SingleAsync(i => i.Name == "Pantalón gris");
+            var zapatosVestir = await context.ClothingItems.SingleAsync(i => i.Name == "Zapatos de vestir");
 
             poloBlanco.Status = ItemStatus.Reserved;
             americanaNegra.Status = ItemStatus.Reserved;
@@ -670,123 +729,126 @@ public static class DbInitializer
 
             if (demoUser != null)
             {
-
-
                 context.Reservations.AddRange(
+                    // VENCIDA (Pending)
                     new Reservation
                     {
                         ApplicationUserId = demoUser.Id,
                         ClothingItem = camisaBlanca,
                         Status = ReservationStatus.Pending,
-                        CreatedAt = new DateTime(2026, 11, 24),
-                        PickupDate = new DateTime(2026, 11, 28),
-                        ExpiresAt = new DateTime(2026, 12, 5),
+                        CreatedAt = hoy.AddDays(-12),
+                        PickupDate = hoy.AddDays(-8),
+                        ExpiresAt = hoy.AddDays(-1),
                         Notes = "Reserva para una entrevista de trabajo."
                     },
+                    // VIGENTE (Confirmed)
                     new Reservation
                     {
                         ApplicationUserId = demoUser.Id,
                         ClothingItem = pantalonNegro,
                         Status = ReservationStatus.Confirmed,
-                        CreatedAt = new DateTime(2026, 11, 20),
-                        PickupDate = new DateTime(2026, 11, 29),
-                        ExpiresAt = new DateTime(2026, 12, 6),
+                        CreatedAt = hoy.AddDays(-3),
+                        PickupDate = hoy.AddDays(2),
+                        ExpiresAt = hoy.AddDays(5),
                         Notes = "Conjunto para una entrevista presencial."
                     },
+                    // RECOGIDA (no debe expirar)
                     new Reservation
                     {
                         ApplicationUserId = demoUser.Id,
                         ClothingItem = americanaGris,
                         Status = ReservationStatus.PickedUp,
-                        CreatedAt = new DateTime(2026, 10, 10),
-                        PickupDate = new DateTime(2026, 10, 15),
-                        ExpiresAt = new DateTime(2026, 10, 22),
+                        CreatedAt = hoy.AddDays(-50),
+                        PickupDate = hoy.AddDays(-45),
+                        ExpiresAt = hoy.AddDays(-38),
                         Notes = "Prenda recogida en la oficina."
                     },
+                    // VIGENTE (Pending)
                     new Reservation
                     {
                         ApplicationUserId = demoUser.Id,
                         ClothingItem = poloBlanco,
                         Status = ReservationStatus.Pending,
-                        CreatedAt = new DateTime(2026, 11, 25),
-                        PickupDate = new DateTime(2026, 11, 30),
-                        ExpiresAt = new DateTime(2026, 12, 7),
+                        CreatedAt = hoy.AddDays(-2),
+                        PickupDate = hoy.AddDays(3),
+                        ExpiresAt = hoy.AddDays(7),
                         Notes = "Reserva para una entrevista de trabajo."
                     },
+                    // VENCIDA (Confirmed)
                     new Reservation
                     {
                         ApplicationUserId = demoUser.Id,
                         ClothingItem = americanaNegra,
                         Status = ReservationStatus.Confirmed,
-                        CreatedAt = new DateTime(2026, 11, 22),
-                        PickupDate = new DateTime(2026, 11, 27),
-                        ExpiresAt = new DateTime(2026, 12, 4),
+                        CreatedAt = hoy.AddDays(-10),
+                        PickupDate = hoy.AddDays(-5),
+                        ExpiresAt = hoy.AddDays(-2),
                         Notes = "Necesita la americana para una entrevista presencial."
                     },
+                    // RECOGIDA (no debe expirar)
                     new Reservation
                     {
                         ApplicationUserId = demoUser.Id,
                         ClothingItem = camisetaGris,
                         Status = ReservationStatus.PickedUp,
-                        CreatedAt = new DateTime(2026, 11, 10),
-                        PickupDate = new DateTime(2026, 11, 12),
-                        ExpiresAt = new DateTime(2026, 11, 19),
+                        CreatedAt = hoy.AddDays(-25),
+                        PickupDate = hoy.AddDays(-23),
+                        ExpiresAt = hoy.AddDays(-16),
                         Notes = "Prenda recogida para una entrevista."
                     }
-
                 );
-
-
-                if (demoUser2 != null)
-                {
-                    context.Reservations.Add(new Reservation
-                    {
-                        ApplicationUserId = demoUser2.Id,
-                        ClothingItem = camisaAzulMarino,
-                        Status = ReservationStatus.Pending,
-                        CreatedAt = new DateTime(2026, 11, 21),
-                        PickupDate = new DateTime(2026, 11, 30),
-                        ExpiresAt = new DateTime(2026, 12, 7),
-                        Notes = "Reserva para una entrevista de trabajo."
-                    });
-                }
-
-                if (demoUser3 != null)
-                {
-                    context.Reservations.Add(new Reservation
-                    {
-                        ApplicationUserId = demoUser3.Id,
-                        ClothingItem = pantalonGris,
-                        Status = ReservationStatus.Confirmed,
-                        CreatedAt = new DateTime(2026, 11, 22),
-                        PickupDate = new DateTime(2026, 11, 28),
-                        ExpiresAt = new DateTime(2026, 12, 5),
-                        Notes = "Reserva para una reunión profesional."
-                    });
-                }
-
-                if (demoUser4 != null)
-                {
-                    context.Reservations.Add(new Reservation
-                    {
-                        ApplicationUserId = demoUser4.Id,
-                        ClothingItem = zapatosVestir,
-                        Status = ReservationStatus.PickedUp,
-                        CreatedAt = new DateTime(2026, 11, 18),
-                        PickupDate = new DateTime(2026, 11, 20),
-                        ExpiresAt = new DateTime(2026, 11, 27),
-                        Notes = "Calzado recogido para una entrevista."
-                    });
-                }
-                await context.SaveChangesAsync();
             }
+
+            if (demoUser2 != null)
+            {
+                // VIGENTE (Pending)
+                context.Reservations.Add(new Reservation
+                {
+                    ApplicationUserId = demoUser2.Id,
+                    ClothingItem = camisaAzulMarino,
+                    Status = ReservationStatus.Pending,
+                    CreatedAt = hoy.AddDays(-4),
+                    PickupDate = hoy.AddDays(4),
+                    ExpiresAt = hoy.AddDays(6),
+                    Notes = "Reserva para una entrevista de trabajo."
+                });
+            }
+
+            if (demoUser3 != null)
+            {
+                // VENCIDA hoy (Confirmed): cubre el caso "<=" de Expire()
+                context.Reservations.Add(new Reservation
+                {
+                    ApplicationUserId = demoUser3.Id,
+                    ClothingItem = pantalonGris,
+                    Status = ReservationStatus.Confirmed,
+                    CreatedAt = hoy.AddDays(-9),
+                    PickupDate = hoy.AddDays(-4),
+                    ExpiresAt = hoy,
+                    Notes = "Reserva para una reunión profesional."
+                });
+            }
+
+            if (demoUser4 != null)
+            {
+                // RECOGIDA (no debe expirar)
+                context.Reservations.Add(new Reservation
+                {
+                    ApplicationUserId = demoUser4.Id,
+                    ClothingItem = zapatosVestir,
+                    Status = ReservationStatus.PickedUp,
+                    CreatedAt = hoy.AddDays(-18),
+                    PickupDate = hoy.AddDays(-16),
+                    ExpiresAt = hoy.AddDays(-9),
+                    Notes = "Calzado recogido para una entrevista."
+                });
+            }
+
+            await context.SaveChangesAsync();
         }
 
         Console.WriteLine("Datos de demostración comprobados.");
     }
-
-
-
 
     private static async Task EnsureRoleAsync(RoleManager<IdentityRole> roleManager, string roleName)
     {
