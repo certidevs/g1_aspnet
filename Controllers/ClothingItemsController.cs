@@ -158,7 +158,6 @@ public class ClothingItemsController : Controller
 
     public IActionResult Details(int id, bool returnToDonation = false)
     {
-        // TODO: Cargar reservas solo para usuario logado: Todas para admins, solo las propias para usuarios
 
         var clothingItemQuery = context.ClothingItems
             .Where(i => i.Id == id)
@@ -167,14 +166,7 @@ public class ClothingItemsController : Controller
             .Include(i => i.Donation)
             .Include(i => i.Reservations);
 
-        // TODO: Incluir las reservas del usuario logado?
-        // if(User.Identity?.IsAuthenticated ?? false)
-        // {
-        //     clothingItemQuery = User.IsInRole(RoleNames.Admin)
-        //         ? clothingItemQuery.Include(i => i.Reservations)
-        //         : clothingItemQuery.Include(i => i.Reservations.Where(r => r.ApplicationUserId == ));
-        // }
-
+        // Las reservas solo se muestran a los administradores
         if (User.IsInRole(RoleNames.Admin))
         {
             clothingItemQuery = clothingItemQuery.Include(i => i.Reservations);
@@ -192,15 +184,17 @@ public class ClothingItemsController : Controller
         return View(clothingItem);
     }
 
+    // TODO: Actulizar el resto de Clothing Item para que funcione returnUrl
     [Authorize(Roles = RoleNames.Admin)]
     [HttpGet]
     public IActionResult Create(int? donationId, string? returnUrl )
     {
-        var clothingItem = new ClothingItem { Status = ItemStatus.Available };
-        if (donationId is not null)
-        {
-            clothingItem.DonationId = donationId;
-        }
+
+        var clothingItem = new ClothingItem
+            {
+                DonationId = donationId,
+                Status = ItemStatus.Available
+            };
 
         LoadFormLists(clothingItem);
         ViewBag.ReturnUrl = returnUrl;
@@ -208,6 +202,7 @@ public class ClothingItemsController : Controller
         return View("Form", clothingItem);
     }
 
+    // TODO: Controlar a donde vuelve despues de eliminar
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -216,21 +211,21 @@ public class ClothingItemsController : Controller
         if (!ModelState.IsValid)
         {
             // Comprobar errores en consola:
-            var errores = ModelState
-                .Where(x => x.Value != null && x.Value.Errors.Count > 0)
-                .Select(x => new { 
-                    Campo = x.Key, 
-                    Errores = string.Join(", ", x.Value!.Errors
-                        .Select(e => e.ErrorMessage ?? e.Exception?.Message ?? "Error desconocido")) 
-                });
+            // var errores = ModelState
+            //     .Where(x => x.Value != null && x.Value.Errors.Count > 0)
+            //     .Select(x => new { 
+            //         Campo = x.Key, 
+            //         Errores = string.Join(", ", x.Value!.Errors
+            //             .Select(e => e.ErrorMessage ?? e.Exception?.Message ?? "Error desconocido")) 
+            //     });
 
-            // Cambiado a Console.WriteLine para que pinte en la terminal de dotnet watch
-            Console.WriteLine("=== ERRORES DE VALIDACIÓN ENCONTRADOS ===");
-            foreach (var err in errores)
-            {
-                Console.WriteLine($"👉 Campo: {err.Campo} | Detalle: {err.Errores}");
-            }
-            Console.WriteLine("=========================================");
+            // // Cambiado a Console.WriteLine para que pinte en la terminal de dotnet watch
+            // Console.WriteLine("=== ERRORES DE VALIDACIÓN ENCONTRADOS ===");
+            // foreach (var err in errores)
+            // {
+            //     Console.WriteLine($"👉 Campo: {err.Campo} | Detalle: {err.Errores}");
+            // }
+            // Console.WriteLine("=========================================");
 
             // Hay que volver a cargar los desplegables, o el formulario reaparece sin opciones.
             LoadFormLists(clothingItem);
@@ -261,19 +256,19 @@ public class ClothingItemsController : Controller
         {
             context.ClothingItems.Update(clothingItem);
         }
-        ;
         context.SaveChanges();
 
         TempData["Message"] = "Prenda guardada correctamente.";
-        // El y es para comprobar que la url es local, para que no nos la lien
+        // El && es para comprobar que la url es local, para que no nos la lien
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
             return Redirect(returnUrl);
         }
         
-            return RedirectToAction("Details", new { id = clothingItem.Id });
+        return RedirectToAction("Details", new { id = clothingItem.Id });
     }
 
+    // TODO: alinear con la lógica de negocio
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Retire(int id)
@@ -298,6 +293,7 @@ public class ClothingItemsController : Controller
         return RedirectToAction("Details", new { id = clothingItem.Id });
     }
 
+    // TODO: Mofidicar para que recuerde a donde tiene que volver despues de guardar los datos
     [Authorize(Roles = RoleNames.Admin)]
     [HttpGet]
     public IActionResult Edit(int id, int? donationId, bool returnToDonation = false)
@@ -314,6 +310,8 @@ public class ClothingItemsController : Controller
         return View("Form", clothingItem);
     }
 
+    // TODO: Comprobar como alinearlo con la lógica de negocio, ¿cuando se permite borrar?
+    // TODO: Controlar a donde vuelve después de eliminar
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
     public IActionResult Delete(int id, bool returnToDonation = false)
@@ -410,10 +408,11 @@ public class ClothingItemsController : Controller
         LoadDonations("Selecciona la donacion", clothingItem?.DonationId.ToString() ?? "");
         LoadCategories("Selecciona la categoria", clothingItem?.CategoryId.ToString() ?? "");
         LoadSizeTypes("Selecciona el tipo de talla", ((int?)clothingItem?.SizeType).ToString() ?? "");
-        // TODO: cargar talla
+        LoadSizes("Selecciona primero el tipo de talla", ((int?)clothingItem?.SizeType).ToString() ?? "", "Selecciona la talla", clothingItem?.Size ?? "");
         LoadColors("Selecciona el color", ((int?)clothingItem?.Color).ToString() ?? "");
-        LoadMaterials("Selecciona el materiañ", ((int?)clothingItem?.Material).ToString() ?? "");
+        LoadMaterials("Selecciona el material", ((int?)clothingItem?.Material).ToString() ?? "");
         LoadConditions("Selecciona el estado", ((int?)clothingItem?.Condition).ToString() ?? "");
+        // TODO: Controlar los estados con botones y dejar de cargar el listado
         LoadStatus("Selecciona la disponibilidad", ((int?)clothingItem?.Status).ToString() ?? "");
         LoadLocations("Selecciona la sede", clothingItem?.LocationId.ToString() ?? "");
     }
@@ -463,7 +462,7 @@ public class ClothingItemsController : Controller
             .Prepend(placeholderOption);
     }
 
-    // Valores calcualados y constantes para gestionar los valores de Size
+    // Valores calculados y constantes para gestionar los valores de Size
 
     private static int sizeTypesAmount = Enum.GetNames(typeof(SizeType)).Length;
 
@@ -562,7 +561,8 @@ public class ClothingItemsController : Controller
                     Value = ((int)c).ToString(),
                     Text = displayAttribute != null ? displayAttribute.GetName() : c.ToString()
                 };
-            });
+            })
+            .OrderBy(c => c.Text);
 
         var placeholderOption = new SelectListItem
         {
@@ -591,7 +591,8 @@ public class ClothingItemsController : Controller
                     Value = ((int)m).ToString(),
                     Text = displayAttribute != null ? displayAttribute.GetName() : m.ToString()
                 };
-            });
+            })
+            .OrderBy(m => m.Text);
 
         var placeholderOption = new SelectListItem
         {
@@ -621,6 +622,7 @@ public class ClothingItemsController : Controller
                     Text = displayAttribute != null ? displayAttribute.GetName() : c.ToString()
                 };
             });
+        // No se ordena por el Text, para que conserve el orden de mejor a peor estado
 
         var placeholderOption = new SelectListItem
         {
@@ -650,6 +652,7 @@ public class ClothingItemsController : Controller
                     Text = displayAttribute != null ? displayAttribute.GetName() : s.ToString()
                 };
             });
+        // No se ordena por Text, para que conserve el orden del ciclo de vida
 
         var placeholderOption = new SelectListItem
         {
@@ -701,100 +704,4 @@ public class ClothingItemsController : Controller
             .Prepend(placeholderOption);
     }
 
-    // TODO (issue #15): Create, Edit, Save y Delete con su vista Form (las vistas, en la issue #16)
-    // El código ya está escrito aquí abajo, comentado. El modelo que funciona es LocationController.
-
-    // TODO (issue #15): Create, Edit, Save y Delete
-    // Pasos: 1) borra la línea «/* DESCOMENTA DESDE AQUÍ» y la línea «FIN DESCOMENTA */», 2) ajusta los campos de tu entidad, 3) crea Views/ClothingItems/Form.cshtml, 4) descomenta los botones de Index y Details.
-    /* DESCOMENTA DESDE AQUÍ
-
-    // Rellena los desplegables del formulario con lo que hay en la base de datos.
-    // La vista los lee de ViewBag (asp-items="ViewBag.Categories", etc.).
-    private void LoadLists()
-    {
-        ViewBag.Categories = new SelectList(context.Categories.OrderBy(c => c.Name), "Id", "Name");
-        ViewBag.Locations = new SelectList(context.Locations.OrderBy(l => l.Name), "Id", "Name");
-        // La donación es opcional (DonationId es int?): en la vista hay una opción "Sin donación".
-        ViewBag.Donations = new SelectList(context.Donations.OrderBy(d => d.DonorName), "Id", "DonorName");
-    }
-
-    // GET /ClothingItems/Create
-    // Enseña el formulario vacío (la vista Form sirve para crear y para editar).
-    [HttpGet]
-    public IActionResult Create()
-    {
-        // Una prenda nueva (Id = 0), disponible por defecto.
-        var clothingItem = new ClothingItem { Status = ItemStatus.Available };
-        LoadLists();
-        return View("Form", clothingItem);
-    }
-
-    // GET /ClothingItems/Edit/3
-    // Enseña el mismo formulario relleno con los datos de la prenda.
-    [HttpGet]
-    public IActionResult Edit(int id)
-    {
-        var clothingItem = context.ClothingItems.Find(id);
-        if (clothingItem == null)
-        {
-            return NotFound();
-        }
-
-        LoadLists();
-        return View("Form", clothingItem);
-    }
-
-    // POST /ClothingItems/Save
-    // Recibe el formulario. Id == 0 es una prenda nueva; Id > 0 es una que se edita.
-    [HttpPost]
-    public IActionResult Save(ClothingItem clothingItem)
-    {
-        // Si falla alguna validación, volvemos al formulario (y hay que volver a cargar los desplegables).
-        if (!ModelState.IsValid)
-        {
-            LoadLists();
-            return View("Form", clothingItem);
-        }
-
-        if (clothingItem.Id == 0)
-        {
-            context.ClothingItems.Add(clothingItem);
-        }
-        else
-        {
-            context.ClothingItems.Update(clothingItem);
-        }
-
-        context.SaveChanges();
-
-        TempData["Message"] = "Prenda guardada correctamente.";
-        return RedirectToAction("Details", new { id = clothingItem.Id });
-    }
-
-    // POST /ClothingItems/Delete/3
-    // Borra la prenda solo si no tiene reservas (la relación es Restrict: son historial).
-    [HttpPost]
-    public IActionResult Delete(int id)
-    {
-        var clothingItem = context.ClothingItems.Find(id);
-        if (clothingItem == null)
-        {
-            return NotFound();
-        }
-
-        // Comprobamos los dependientes antes de borrar, para no provocar un error 500.
-        var hasReservations = context.Reservations.Any(r => r.ClothingItemId == id);
-        if (hasReservations)
-        {
-            TempData["Error"] = "No se puede eliminar la prenda: tiene reservas. Edítala y ponla en estado Retirada.";
-            return RedirectToAction("Details", new { id });
-        }
-
-        context.ClothingItems.Remove(clothingItem);
-        context.SaveChanges();
-
-        TempData["Message"] = "Prenda eliminada correctamente.";
-        return RedirectToAction("Index");
-    }
-    FIN DESCOMENTA */
 }
