@@ -283,7 +283,7 @@ public class ReservationsController : Controller
             ModelState.AddModelError(
                     "",
                     "Prenda no disponible.");
-
+                    LoadData();
                     return View("Form", reserve);
 
         }
