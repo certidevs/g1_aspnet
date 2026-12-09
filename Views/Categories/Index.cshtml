@@ -114,4 +114,28 @@ else
             </a>
         </div>
     }
+
+    @if (Model.TotalPages > 1)
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none"
+                    onmouseenter="this.querySelector('.ov').style.opacity = 1"
+                    onmouseleave="this.querySelector('.ov').style.opacity = 0">
+                        <div class="card border-0 overflow-hidden position-relative h-100">
+                            <img src="@item.ImageFileName" alt="@item.Name"
+                                class="w-100 d-block"
+                                style="height: 260px; object-fit: cover;" />
+                            <div class="ov position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-white text-center p-3"
+                                style="background: rgba(0,0,0,.6); opacity: 0; transition: opacity .3s;">
+                                <h5 class="mb-0">@item.Name</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    }
 }

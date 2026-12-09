@@ -10,7 +10,7 @@
     <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
 </div>
 
-<form asp-action="Save" method="post" class="card">
+<form asp-action="Save" method="post" class="card" enctype="multipart/form-data">
     <div class="card-body p-4">
         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
         <input type="hidden" asp-for="Id" />
@@ -27,6 +27,13 @@
             </div>
         </div>
     </div>
+
+    <div>
+        <label class="form-label" asp-for="ImageFile">Imagen de la prenda</label>
+        <input class="form-control" asp-for="ImageFile" type="file" accept="image/*"/>
+        <span class="text-danger" asp-validation-for="ImageFile"></span>
+    </div>
+
     <div class="card-footer bg-transparent text-end">
         <button class="btn btn-primary" type="submit">Guardar</button>
     </div>
