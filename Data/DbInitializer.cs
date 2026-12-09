@@ -73,37 +73,44 @@ public static class DbInitializer
                 new Category
                 {
                     Name = "Pantalones",
-                    Description = "Pantalones de vestir y formales para entrevistas y trabajo de oficina."
+                    Description = "Pantalones de vestir y formales para entrevistas y trabajo de oficina.",
+                    ImageFileName = "/images/categories/Pantalones_categoria.png"
                 },
                 new Category
                 {
                     Name = "Camisas",
-                    Description = "Camisas de manga larga o corta, clásicas y de vestir."
+                    Description = "Camisas de manga larga o corta, clásicas y de vestir.",
+                    ImageFileName = "/images/categories/Camisa_categoria.png"
                 },
                 new Category
                 {
                     Name = "Camisetas",
-                    Description = "Camisetas básicas de manga corta para el día a día."
+                    Description = "Camisetas básicas de manga corta para el día a día.",
+                    ImageFileName = "/images/categories/Camiseta_categoria.png"
                 },
                 new Category
                 {
                     Name = "Polos",
-                    Description = "Polos de estilo profesional informal, ideales para entornos de oficina relajados."
+                    Description = "Polos de estilo profesional informal, ideales para entornos de oficina relajados.",
+                    ImageFileName = "/images/categories/Polo_categoria.png"
                 },
                 new Category
                 {
                     Name = "Americanas",
-                    Description = "Americanas y chaquetas de traje para entrevistas, reuniones y ocasiones formales."
+                    Description = "Americanas y chaquetas de traje para entrevistas, reuniones y ocasiones formales.",
+                    ImageFileName = "/images/categories/Americana_categoria.png"
                 },
                 new Category
                 {
                     Name = "Calzado",
-                    Description = "Zapatos formales y de vestir en buen estado."
+                    Description = "Zapatos formales y de vestir en buen estado.",
+                    ImageFileName = "/images/categories/Calzado_categoria.png"
                 },
                 new Category
                 {
                     Name = "Accesorios",
-                    Description = "Complementos como cinturones, corbatas y bufandas para completar el conjunto."
+                    Description = "Complementos como cinturones, corbatas y bufandas para completar el conjunto.",
+                    ImageFileName = "/images/categories/Accesorios_categoria.png"
                 }
             );
             await context.SaveChangesAsync();
