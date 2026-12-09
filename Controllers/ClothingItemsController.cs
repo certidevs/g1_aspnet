@@ -245,40 +245,13 @@ public class ClothingItemsController : Controller
         {
             if (actual.ImageFileName != clothingItem.ImageFileName)
             {
-                DeleteImage(actual.ImageFileName);
+                ImageController.DeleteImage(environment, actual.ImageFileName);
             }
         }
 
         // guardado de imagenes
-        if (clothingItem.ImageFile != null && clothingItem.ImageFile.Length > 0)
-        {
-            // saca la ubicación de las imagenes
-            string carpeta = Path.Combine(
-                environment.WebRootPath,
-                "images/clothingItems"
-            );
+        clothingItem.ImageFileName = await ImageController.SaveImage(environment, clothingItem.ImageFile);
 
-            // crea las carpetas si no existen
-            Directory.CreateDirectory(carpeta);
-
-            // genera un nombre único para el archivo
-            string extension = Path.GetExtension(clothingItem.ImageFile.FileName);
-            string nombreArchivo = $"{Guid.NewGuid()}{extension}";
-
-            string rutaCompleta = Path.Combine(
-                carpeta,
-                nombreArchivo
-            );
-
-            // Guarda el archivo fisicamente
-            using (var stream = new FileStream(rutaCompleta, FileMode.Create))
-            {
-                await clothingItem.ImageFile.CopyToAsync(stream);
-            }
-
-            // guarda la ruta en la base de datos
-            clothingItem.ImageFileName = $"/images/clothingItems/{nombreArchivo}";
-        }
 
         if (clothingItem.Id == 0)
         {
