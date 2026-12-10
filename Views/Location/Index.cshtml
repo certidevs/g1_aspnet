@@ -2,7 +2,7 @@
 @model PaginatedList<Location>
 
 @{
-    ViewData [ "Title"] = "Localizaciones";
+    ViewData [ "Title"] = "Sedes";
 
     //Comprobacion para los botones
     var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
@@ -13,12 +13,12 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h1 class="h2 mb-1">Localizaciones</h1>
+        <h1 class="h2 mb-1">Sedes</h1>
         <p class="text-secondary mb-0">Sedes donde se reciben donaciones y se guarda la ropa.</p>
     </div>
     @if (User.IsInRole(RoleNames.Admin))
     {
-        <a class="btn btn-primary" asp-action="Create">Nueva localización</a>
+        <a class="btn btn-primary" asp-action="Create">Nueva sede</a>
     }
 </div>
 
@@ -60,7 +60,7 @@
 
 @if (Model.Count == 0)
 {
-    <div class="alert alert-info">No hay localizaciones que coincidan con la búsqueda.</div>
+    <div class="alert alert-info">No hay sedes que coincidan con la búsqueda.</div>
 }
 else
 {
