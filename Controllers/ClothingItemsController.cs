@@ -206,7 +206,7 @@ public class ClothingItemsController : Controller
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Save(ClothingItem clothingItem, string? returnUrl)
+    public async Task<IActionResult> Save(ClothingItem clothingItem, string? returnUrl, bool removeImage = false)
     {
         if (!ModelState.IsValid)
         {
@@ -234,18 +234,21 @@ public class ClothingItemsController : Controller
             return View("Form", clothingItem);
         }
 
+
         // detectar si ya habia una imagen antes
         ClothingItem? actual = await context.ClothingItems.AsNoTracking().FirstOrDefaultAsync(x => x.Id == clothingItem.Id);
-        if (actual != null)
+        if (actual != null && removeImage)
         {
-            if (actual.ImageFileName != clothingItem.ImageFileName)
-            {
-                ImageController.DeleteImage(environment, actual.ImageFileName);
-            }
+            // elimina la imagen anterior
+            ImageController.DeleteImage(environment, actual.ImageFileName);
         }
 
-        // guardado de imagenes
-        clothingItem.ImageFileName = await ImageController.SaveImage(environment, clothingItem.ImageFile);
+        if (removeImage)
+        {
+            // guardado de la imagenen
+            clothingItem.ImageFileName = await ImageController.SaveImage(environment, clothingItem.ImageFile);
+        }
+        
 
 
         if (clothingItem.Id == 0)

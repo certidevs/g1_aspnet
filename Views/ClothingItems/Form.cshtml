@@ -85,13 +85,31 @@
 
     <input type="hidden" asp-for="Status" />
 
-    <div>
-        <label class="form-label" asp-for="ImageFile">Imagen de la prenda</label>
-        <input class="form-control" asp-for="ImageFile" type="file" accept="image/*"/>
+
+    <input type="hidden" asp-for="ImageFileName" />
+    <input type="hidden" name="removeImage" id="removeImage" value="false" />
+
+    <div class="col-md-12">
+        <label class="form-label" asp-for="ImageFile">Imagen</label>
+
+        <div class="mb-2">
+            <img id="image-preview" src="@Model.ImageFileName" alt="Imagen actual"
+                class="img-thumbnail @(string.IsNullOrEmpty(Model.ImageFileName) ? "d-none" : "")"
+                style="max-height: 160px;" />
+        </div>
+
+        <div class="input-group">
+            <input class="form-control" asp-for="ImageFile" type="file" accept="image/*" />
+            <button type="button" id="clear-image" class="btn btn-outline-danger">Quitar imagen</button>
+        </div>
+
+        <div class="form-text">Déjalo vacío para conservar la imagen actual.</div>
         <span class="text-danger" asp-validation-for="ImageFile"></span>
     </div>
     
+
     <br/>
+
 
     <button class="btn btn-primary" type="submit">Guardar</button>
     @{
@@ -118,5 +136,40 @@
         document.querySelector('select[name="SizeType"]')?.addEventListener('change', () => {
             updateSlaveSelect('SizeType', 'Size', SIZES_LISTS, NO_SIZE_TYPE_PLACEHOLDER, SIZE_PLACEHOLDER);
         });
+    </script>
+
+
+
+    <script>
+        (function () {
+            const input = document.getElementById('ImageFile');
+            const removeImage = document.getElementById('removeImage');
+            const preview = document.getElementById('image-preview');
+            const clearBtn = document.getElementById('clear-image');
+            const originalSrc = preview.getAttribute('src');   // imagen guardada (puede estar vacía)
+
+            // El usuario elige un archivo nuevo
+            input.addEventListener('change', () => {
+                const file = input.files[0];
+                if (file) {
+                    removeImage.value = 'true';                 // sustituye a la anterior
+                    preview.src = URL.createObjectURL(file);
+                    preview.classList.remove('d-none');
+                } else {
+                    // canceló la selección: vuelve a la imagen original
+                    removeImage.value = 'false';
+                    preview.src = originalSrc;
+                    preview.classList.toggle('d-none', !originalSrc);
+                }
+            });
+
+            // El usuario pulsa "Quitar imagen"
+            clearBtn.addEventListener('click', () => {
+                input.value = '';                                // vacía el selector
+                preview.removeAttribute('src');
+                preview.classList.add('d-none');
+                removeImage.value = originalSrc ? 'true' : 'false';  // borrar solo si había imagen
+            });
+        })();
     </script>
 }
