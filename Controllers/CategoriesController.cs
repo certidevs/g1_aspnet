@@ -106,7 +106,7 @@ public class CategoriesController : Controller
     // Recibe el formulario. Id == 0 es una categoría nueva; Id > 0 es una que se edita.
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
-    public async Task<IActionResult> Save(Category category)
+    public async Task<IActionResult> Save(Category category, bool removeImage = false)
     {
         // Si falla alguna validación ([Required], [StringLength]...), volvemos al formulario.
         if (!ModelState.IsValid)
@@ -127,13 +127,16 @@ public class CategoriesController : Controller
         category.Name = name;
 
         // detectar si ya habia una imagen antes
-        Category? actual = await context.Categories.AsNoTracking().FirstOrDefaultAsync(x => x.Id == category.Id);
-        if (actual != null)
+        ClothingItem? actual = await context.ClothingItems.AsNoTracking().FirstOrDefaultAsync(x => x.Id == category.Id);
+        if (actual != null && removeImage)
         {
-            if (actual.ImageFileName != category.ImageFileName)
-            {
-                ImageController.DeleteImage(environment, actual.ImageFileName);
-            }
+            ImageController.DeleteImage(environment, actual.ImageFileName);
+        }
+
+        if (removeImage)
+        {
+            // guardado de la imagenen
+            category.ImageFileName = await ImageController.SaveImage(environment, category.ImageFile);
         }
 
         // guardado de imagenes
