@@ -26,8 +26,7 @@
     <div class="row g-2 align-items-end">
         <div class="col-md">
             <label for="search" class="form-label">Nombre</label>
-            <input id="search" name="search" value="@ViewBag.search" class="form-control"
-                   placeholder="Nombre de la categoría" />
+            <input id="search" name="search" value="@ViewBag.search" class="form-control" placeholder="Nombre de la categoría" />
         </div>
         @*
         <div class="col-md">
@@ -60,41 +59,42 @@ else
 {
     @* VISTA TABLA *@
 
-
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Nombre</th>
-                <th>Descripción</th>
-
-                <th>Prendas</th>
-                    
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var category in Model)
-            {
+    <div id="view-table" class="table-responsive border rounded">
+        <table class="table table-striped">
+            <thead>
                 <tr>
-                    <td class="fw-semibold"><a asp-action="Details" asp-route-id="@category.Id">@category.Name</a></td>
-                    <td>@category.Description</td>
-                    <td>@category.ClothingItems.Count</td>
-                    <td class="text-end">
-                        @*<a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@category.Id">Ver</a>*@
-                        @if (User.IsInRole(RoleNames.Admin))
-                        {
-                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@category.Id">Editar</a>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
 
-                            <form asp-action="Delete" asp-route-id="@category.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
-                                <button class="btn btn-outline-danger" type="submit">Eliminar</button>
-                            </form>
-                        }
-                    </td>
+                    <th>Prendas</th>
+                    
+                    <th></th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold"><a asp-action="Details" asp-route-id="@category.Id">@category.Name</a></td>
+                        <td>@category.Description</td>
+                        <td>@category.ClothingItems.Count</td>
+                        <td class="text-end">
+                            @*<a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@category.Id">Ver</a>*@
+                            @if (User.IsInRole(RoleNames.Admin))
+                            {
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@category.Id">Editar</a>
+
+                                <form asp-action="Delete" asp-route-id="@category.Id" method="post" class="d-inline"
+                                    onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
+                                    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 
 
 
@@ -105,13 +105,14 @@ else
         {
             <div class="col">
                 <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none"
-                   onmouseenter="this.querySelector('.ov').style.opacity = 1"
-                   onmouseleave="this.querySelector('.ov').style.opacity = 0">
+                onmouseenter="this.querySelector('.ov').style.opacity = 1"
+                onmouseleave="this.querySelector('.ov').style.opacity = 0">
                     <div class="card border-0 overflow-hidden position-relative h-100">
-                        <img src="@item.ImageFileName" alt="@item.Name" class="w-100 d-block"
-                             style="height: 280px; object-fit: cover;" />
+                        <img src="@item.ImageFileName" alt="@item.Name"
+                            class="w-100 d-block"
+                            style="height: 280px; object-fit: cover;" />
                         <div class="ov position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-white text-center p-3"
-                             style="background: rgba(0,0,0,.6); opacity: 0; transition: opacity .3s;">
+                            style="background: rgba(0,0,0,.6); opacity: 0; transition: opacity .3s;">
                             <h5 class="mb-0">@item.Name</h5>
                         </div>
                     </div>
@@ -125,22 +126,28 @@ else
 
 
 
-@if (Model.TotalPages > 1)
+@if (Model.TotalPages > 1) 
 {
     <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
     <div class="d-flex align-items-center gap-2 mt-3">
-        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-sortBy="@ViewBag.sortBy"
-           asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search"
-           class="btn btn-outline-primary @prevDisabled">
-            Anterior
+        <a asp-action="Index"
+            asp-route-pageNumber="@(Model.PageIndex - 1)"
+            asp-route-sortBy="@ViewBag.sortBy"
+            asp-route-descending="@ViewBag.descending"
+            asp-route-search="@ViewBag.Search"
+            class="btn btn-outline-primary @prevDisabled">
+                Anterior
         </a>
 
         <span>Página @Model.PageIndex de @Model.TotalPages</span>
 
-        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-sortBy="@ViewBag.sortBy"
-           asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search"
-           class="btn btn-outline-primary @nextDisabled">
-            Siguiente
+        <a asp-action="Index"
+            asp-route-pageNumber="@(Model.PageIndex + 1)"
+            asp-route-sortBy="@ViewBag.sortBy"
+            asp-route-descending="@ViewBag.descending"
+            asp-route-search="@ViewBag.Search"
+            class="btn btn-outline-primary @nextDisabled">
+                Siguiente
         </a>
     </div>
 }

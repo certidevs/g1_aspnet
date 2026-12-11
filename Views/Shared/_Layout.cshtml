@@ -47,22 +47,22 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item"><a class='@NavClass("Home")' asp-controller="Home"
-                                                    asp-action="Index">Inicio</a></li>
+                                                    asp-action="Index"><i class="fa-solid fa-house"></i> Inicio</a></li>
                             <li class="nav-item"><a class='@NavClass("ClothingItems")' asp-controller="ClothingItems"
-                                                        asp-action="Index">Vestuario</a></li>
+                                                        asp-action="Index"><i class="fa-solid fa-shirt"></i> Vestuario</a></li>
                                 <li class="nav-item"><a class='@NavClass("Categories")' asp-controller="Categories"
-                                                            asp-action="Index">Categorías</a></li>
+                                                            asp-action="Index"><i class="fa-solid fa-table-cells-large"></i> Categorías</a></li>
                                     @if (User.IsInRole(RoleNames.Admin))
                                     {   
                                         
                                     <li class="nav-item"><a class='@NavClass("Donations")' asp-controller="Donations"
-                                                                asp-action="Index">Donaciones</a></li>
+                                                                asp-action="Index"><i class="fa-solid fa-hand-holding-heart"></i> Donaciones</a></li>
                                     }
                                     <li class="nav-item"><a class='@NavClass("Location")' asp-controller="Location"
-                                                                asp-action="Index">Sedes</a></li>
+                                                                asp-action="Index"><i class="fa-solid fa-building"></i> Sedes</a></li>
                                     @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.User)){
                                         <li class="nav-item"><a class='@NavClass("Reservations")' asp-controller="Reservations"
-                                                                asp-action="Index">Reservas</a></li>
+                                                                asp-action="Index"><i class="fa-solid fa-calendar-check"></i> Reservas</a></li>
                                     }
                                     @if (User.IsInRole(RoleNames.Admin))
                                     {

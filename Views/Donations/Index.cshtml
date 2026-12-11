@@ -20,7 +20,7 @@
     </div>
 
     <a class="btn btn-primary" asp-action="Create">
-        Nueva donación
+        <i class="fa-solid fa-plus"></i> Nueva donación
     </a>
 
 </div>
@@ -67,10 +67,10 @@
         <!-- 2 columnas para los botones -->
         <div class="col-lg-2 col-12 d-flex gap-2">
             <button class="btn btn-primary w-100" type="submit">
-                Buscar
+                <i class="fa-solid fa-filter"></i> Filtrar
             </button>
             <a class="btn btn-outline-secondary w-100" asp-action="Index">
-                Limpiar
+                <i class="fa-solid fa-eraser"></i> Limpiar
             </a>
         </div>
 
@@ -155,12 +155,12 @@
                 <td class="text-end text-nowrap">
 
                     <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@donation.Id">
-                        Editar
+                      <i class="fa-solid fa-pen-to-square"></i> Editar
                     </a>
 
                     <form asp-action="Delete" asp-route-id="@donation.Id" method="post" class="d-inline"
                           onsubmit="return confirm('¿Seguro que quieres eliminar esta donación? Sus prendas no se borran.');">
-                        <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Eliminar</button>
                     </form>
                 </td>
             </tr>
@@ -168,24 +168,24 @@
     </tbody>
 </table>
 
-@if (Model.TotalPages > 1) 
+@if (Model.TotalPages > 1)
 {
     <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
     <div class="d-flex align-items-center gap-2 mt-3">
         <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-sortBy="@ViewBag.sortBy"
-        asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
-        asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
-        class="btn btn-outline-primary @prevDisabled">
-            Anterior
+           asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
+           asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
+           class="btn btn-outline-primary @prevDisabled">
+            <i class="fa-solid fa-arrow-left"></i> Anterior
         </a>
 
         <span>Página @Model.PageIndex de @Model.TotalPages</span>
 
         <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-sortBy="@ViewBag.sortBy"
-        asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
-        asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
-        class="btn btn-outline-primary @nextDisabled">
-            Siguiente
+           asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search" asp-route-dateFrom="@dateFromStr"
+           asp-route-dateTo="@dateToStr" asp-route-location="@ViewBag.location"
+           class="btn btn-outline-primary @nextDisabled">
+            Siguiente <i class="fa-solid fa-arrow-right"></i>
         </a>
     </div>
 }
