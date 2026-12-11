@@ -33,13 +33,18 @@
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
           crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/uiux.css" asp-append-version="true" />
+    <link rel="icon" type="image/svg+xml" href="~/images/brand/favicon.svg" />
 </head>
 
 <body class="d-flex flex-column min-vh-100">
     <header class="border-bottom">
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary cd-navbar">
             <div class="container">
-                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">CorporaDress</a>
+                <a class="navbar-brand fw-semibold cd-brand" asp-controller="Home" asp-action="Index">
+                    <img class="cd-brand-mark" src="~/images/brand/logo-mark.svg" alt="" width="40" height="40" />
+                    <span class="cd-brand-text">Corpora<span class="cd-brand-accent">Dress</span><small>Ropero solidario</small></span>
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Mostrar navegación">
                     <span class="navbar-toggler-icon"></span>
@@ -67,13 +72,14 @@
                                     @if (User.IsInRole(RoleNames.Admin))
                                     {
                                         <li class="nav-item"><a class='@NavClass("Users")' asp-controller="Users"
-                                                                    asp-action="Index">Administración de usuarios</a></li>
+                                                                    asp-action="Index"><i class="fa-solid fa-users-gear"></i> Administración de usuarios</a></li>
                                     }
                                             </ul>
                                             <ul class="navbar-nav align-items-lg-center gap-lg-2">
                                                 <li class="nav-item">
                                                     <button class="btn btn-outline-secondary btn-sm" type="button" data-theme-toggle
                                                             aria-pressed="false">
+                                                        <i class="bi bi-moon-stars cd-theme-icon-light" aria-hidden="true"></i><i class="bi bi-sun cd-theme-icon-dark" aria-hidden="true"></i>
                                                         <span data-theme-label>Tema</span>
                                                         <span class="visually-hidden" data-theme-sr-label>Cambiar el tema visual</span>
                                                     </button>
@@ -140,8 +146,26 @@
                                                 @RenderBody()
                                             </main>
 
-                                            <footer class="border-top py-3 text-secondary">
-                                                <div class="container">G1 ASP.NET · Curso ASP.NET Core · .NET 10 · EF Core · SQLite</div>
+                                            <footer class="border-top py-3 text-secondary cd-footer">
+                                                <div class="container">
+                                                    <div class="row g-4 align-items-center">
+                                                        <div class="col-md-7 d-flex gap-3 align-items-start">
+                                                            <img class="cd-brand-mark" src="~/images/brand/logo-mark.svg" alt="" width="44" height="44" />
+                                                            <div>
+                                                                <p class="cd-footer-title mb-1">Corpora<span class="cd-brand-accent">Dress</span></p>
+                                                                <p class="mb-0">Ropero solidario de Fundación Adecco: prendas formales sin coste para que nadie llegue a una entrevista de trabajo sin la ropa adecuada.</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-5">
+                                                            <ul class="cd-footer-links list-unstyled d-flex flex-wrap gap-3 justify-content-md-end mb-0">
+                                                                <li><a asp-controller="ClothingItems" asp-action="Index">Vestuario</a></li>
+                                                                <li><a asp-controller="Categories" asp-action="Index">Categorías</a></li>
+                                                                <li><a asp-controller="Location" asp-action="Index">Sedes</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <p class="cd-footer-credit mb-0">Proyecto del Grupo 1 · Curso de ASP.NET Core con .NET 10 · Hecho con <i class="fa-solid fa-heart" aria-hidden="true"></i> para quien busca empleo</p>
+                                                </div>
                                             </footer>
 
                                             <script src="~/lib/jquery/dist/jquery.min.js"></script>

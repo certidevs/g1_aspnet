@@ -20,17 +20,6 @@
     </div>
 </div>
 
-@* TODO: Borrar prueba *@
-<div>
-    Prueba: <br />
-    @* @ViewBag.SizesLists *@
-    @* @foreach (var option in ViewBag.SizesLists[""])
-    {
-        <span>@option.Value</span><span>(</span><span>@option.Selected</span><span>): </span><span>@option.Text</span>
-        <br/>
-    } *@
-</div>
-
 <form method="get" class="card card-body mb-4">
     <div class="row g-2 align-items-end">
         <div class="col-md">
@@ -101,18 +90,26 @@ else
         @foreach (var item in Model)
         {
             <div class="col">
-                <div class="card h-100">
+                <div class="card h-100 cd-item-card">
                     @* Cabecera con la foto o nombre de título *@
-                    @* TODO: crear el estilo especifico para tarjeta *@
+                    @* Foto de la prenda; si no tiene, la de su categoría; si tampoco, una ilustración genérica *@
+                    @{
+                        var imageUrl = !string.IsNullOrWhiteSpace(item.ImageFileName) ? item.ImageFileName
+                            : !string.IsNullOrWhiteSpace(item.Category?.ImageFileName) ? item.Category!.ImageFileName
+                            : Url.Content("~/images/brand/prenda-placeholder.svg");
+                    }
+                    <a class="cd-item-media @(string.IsNullOrWhiteSpace(item.ImageFileName) ? "cd-item-media-illustration" : "")" asp-action="Details" asp-route-id="@item.Id" tabindex="-1" aria-hidden="true">
+                        <img src="@imageUrl" alt="" loading="lazy" />
+                    </a>
                     @* <a asp-action="Details" asp-route-id="@item.Id"> *@
                         <div class="card-body">
                             <h5 class="card-title">
                                 <a asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
                                 @* @item.Name *@
                             </h5>
-                            <h6 class="card-subtitle mb-3 text-body-secondary">@item.Category?.Name</h6>
-                            <h6 class="card-subtitle mb-3 text-body-secondary">@item.Location?.Name</h6>
-                            <div>
+                            <h6 class="card-subtitle mb-3 text-body-secondary cd-item-category">@item.Category?.Name</h6>
+                            <h6 class="card-subtitle mb-3 text-body-secondary cd-item-location">@item.Location?.Name</h6>
+                            <div class="cd-item-status">
                                 <span
                                 class="badge @(item.Status switch {
                                     ItemStatus.Available => "text-bg-success",
@@ -126,7 +123,7 @@ else
                                     @Html.DisplayFor(m => item.Condition)
                                 </span>
                             </div>
-                            <div>
+                            <div class="cd-item-specs">
                                 <span>
                                     Talla: 
                                     @Html.DisplayFor(m => item.SizeType) -
@@ -139,14 +136,14 @@ else
                             </div>
                                 @if (User.IsInRole(RoleNames.Admin))
                             {
-                                <div>
+                                <div class="cd-item-donation">
                                     Donación de origen: 
                                     @(item.Donation is not null
                                         ? $"{item.Donation!.DonorName} ({item.Donation!.Location!.Name} {item.Donation!.DonatedAt.ToString("dd-MM-yyyy")})"
                                         : "n/a")
                                 </div>
                             }
-                            <p>@item.Description</p>
+                            <p class="cd-item-desc">@item.Description</p>
                         </div>
                     @* </a> *@
                     <div class="card-footer d-flex gap-2">

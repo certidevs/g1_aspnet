@@ -1,0 +1,701 @@
+/* ==========================================================================
+   CorporaDress · Capa visual común (uiux.css)
+
+   Se carga DESPUÉS de site.css y no cambia nada de lo que ya hay allí:
+   reutiliza sus variables (--adecco-*) y solo añade clases nuevas con el
+   prefijo "cd-" o estilos para elementos de Bootstrap dentro de <main>.
+   Si borráis este archivo y su <link> en _Layout, la app sigue funcionando.
+   ========================================================================== */
+
+:root {
+  --cd-line: var(--adecco-teal-line);
+  --cd-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .07);
+  --cd-shadow-hover: 0 1rem 2rem rgba(0, 0, 0, .12);
+  --cd-radius: 1rem;
+  --bs-border-radius: .55rem;
+  --bs-border-radius-lg: .8rem;
+}
+
+[data-bs-theme="dark"] {
+  --cd-line: #1E5551;
+  --cd-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .35);
+  --cd-shadow-hover: 0 1rem 2rem rgba(0, 0, 0, .5);
+}
+
+/* --------------------------------------------------------------------------
+   Barra superior: logo, enlaces en píldora y filo turquesa + amarillo
+   -------------------------------------------------------------------------- */
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  border-bottom: 0 !important;
+}
+
+.cd-navbar.bg-body-tertiary {
+  background-color: rgba(var(--bs-body-bg-rgb), .94) !important;
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 4px solid;
+  border-image: linear-gradient(90deg, var(--adecco-teal) 0 78%, var(--adecco-yellow-strong) 78% 100%) 1;
+  padding-block: .55rem;
+}
+
+.cd-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-right: 1.5rem;
+  text-decoration: none;
+}
+
+.cd-brand-mark {
+  flex-shrink: 0;
+  border-radius: 12px;
+  box-shadow: 0 .25rem .6rem rgba(84, 195, 189, .35);
+}
+
+.cd-brand-text {
+  display: inline-block;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+
+.cd-brand-text small {
+  display: block;
+  margin-top: .3rem;
+  font-family: var(--adecco-font-body);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+
+.cd-brand-accent {
+  color: var(--adecco-teal-text);
+}
+
+.cd-navbar .navbar-nav .nav-link {
+  border-radius: 999px;
+  padding: .45rem .7rem;
+  font-size: .95rem;
+  white-space: nowrap;
+  color: var(--bs-emphasis-color);
+  transition: background-color .15s ease;
+}
+
+.cd-navbar .navbar-nav .nav-link i {
+  color: var(--adecco-teal-text);
+  margin-right: .15rem;
+}
+
+.cd-navbar .navbar-nav .nav-link:hover {
+  background-color: var(--adecco-teal-soft);
+}
+
+.cd-navbar .navbar-nav .nav-link.active {
+  background-color: rgba(84, 195, 189, .22);
+  box-shadow: none;
+}
+
+.cd-navbar .navbar-nav .nav-link.active i {
+  color: var(--bs-emphasis-color);
+}
+
+/* Botón de tema: solo icono (la etiqueta sigue ahí para lectores de pantalla) */
+.cd-navbar [data-theme-toggle] {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.05rem;
+}
+
+.cd-navbar [data-theme-toggle] [data-theme-label] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cd-theme-icon-dark,
+[data-bs-theme="dark"] .cd-theme-icon-light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .cd-theme-icon-dark {
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera de las páginas de listado (título + descripción + botón).
+   Se aplica sola al bloque "d-flex ... justify-content-between" que lleva
+   un h1 dentro de un div, así no hay que tocar cada vista.
+   -------------------------------------------------------------------------- */
+main > .d-flex.flex-wrap.justify-content-between:has(> div > h1) {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--cd-line);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 212, 59, .28), transparent 38%),
+    linear-gradient(120deg, var(--adecco-teal-soft), var(--bs-body-bg) 75%);
+}
+
+main > .d-flex.flex-wrap.justify-content-between:has(> div > h1)::after {
+  content: "";
+  position: absolute;
+  right: 30%;
+  bottom: -1.4rem;
+  width: 9rem;
+  height: 6rem;
+  background: url("../images/brand/hanger-outline.svg") center / contain no-repeat;
+  opacity: .08;
+  pointer-events: none;
+}
+
+[data-bs-theme="dark"] main > .d-flex.flex-wrap.justify-content-between:has(> div > h1)::after {
+  filter: invert(1);
+  opacity: .12;
+}
+
+@media (max-width: 767.98px) {
+  main > .d-flex.flex-wrap.justify-content-between:has(> div > h1) {
+    padding: 1.25rem;
+  }
+
+  main > .d-flex.flex-wrap.justify-content-between:has(> div > h1)::after {
+    display: none;
+  }
+}
+
+main > .d-flex.flex-wrap.justify-content-between:has(> div > h1) > * {
+  position: relative;
+  z-index: 1;
+}
+
+main > .d-flex.flex-wrap.justify-content-between > div > h1 {
+  font-size: calc(1.4rem + 1.2vw);
+  font-weight: 700;
+}
+
+@media (min-width: 1200px) {
+  main > .d-flex.flex-wrap.justify-content-between > div > h1 {
+    font-size: 2.35rem;
+  }
+}
+
+main > .d-flex.flex-wrap.justify-content-between > div > h1::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: .3rem;
+  margin-bottom: .8rem;
+  border-radius: 999px;
+  background-color: var(--adecco-yellow-strong);
+}
+
+/* Cabecera de detalle y formularios (h1 directo dentro del d-flex): más ligera */
+main > .d-flex.justify-content-between:has(> h1) {
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem !important;
+  border-bottom: 1px solid var(--cd-line);
+}
+
+main > .d-flex.justify-content-between > h1 {
+  font-weight: 700;
+}
+
+main > .d-flex.justify-content-between > h1::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: .25rem;
+  margin-bottom: .6rem;
+  border-radius: 999px;
+  background-color: var(--adecco-yellow-strong);
+}
+
+/* Ficha de prenda: datos en tarjeta e ilustración a la derecha */
+.cd-detail-list {
+  margin: 0;
+  padding: 1.25rem .75rem .5rem;
+  border: 1px solid var(--cd-line);
+  border-radius: var(--cd-radius);
+  box-shadow: var(--cd-shadow);
+}
+
+.cd-detail-list > dt {
+  font-size: .75rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  padding-top: .15rem;
+}
+
+.cd-detail-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-left: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--cd-radius);
+  background-color: #FFF4CC;
+}
+
+.cd-detail-media img {
+  max-width: 100%;
+  max-height: 260px;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05) contrast(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de filtros (los formularios GET de los listados)
+   -------------------------------------------------------------------------- */
+main > form.card.card-body,
+main > .card.card-body:has(> form) {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--cd-line);
+  border-left: 5px solid var(--adecco-teal);
+  border-radius: var(--cd-radius);
+  background-color: var(--bs-body-bg);
+  box-shadow: var(--cd-shadow) !important;
+}
+
+main > form.card.card-body .form-label,
+main > .card.card-body:has(> form) .form-label {
+  margin-bottom: .3rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+
+/* Muchos filtros en una fila: que bajen a la siguiente en vez de aplastarse */
+@media (min-width: 768px) {
+  main > form.card.card-body .row > .col-md {
+    flex: 1 1 13rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Etiquetas de estado con los pasteles secundarios del manual
+   -------------------------------------------------------------------------- */
+main .badge:not(.adecco-badge) {
+  border-radius: 999px;
+  padding: .4em .75em;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+main .badge.text-bg-success,
+main .badge.bg-success {
+  background-color: var(--adecco-green) !important;
+  color: #14451A !important;
+}
+
+main .badge.text-bg-warning,
+main .badge.bg-warning {
+  background-color: var(--adecco-yellow) !important;
+  color: #4D3B00 !important;
+}
+
+main .badge.text-bg-primary,
+main .badge.bg-primary {
+  background-color: #CDEEEB !important;
+  color: #0F5753 !important;
+}
+
+main .badge.text-bg-secondary,
+main .badge.bg-secondary {
+  background-color: #E4E7EB !important;
+  color: #343A40 !important;
+}
+
+main .badge.text-bg-danger,
+main .badge.bg-danger {
+  background-color: var(--adecco-red) !important;
+  color: #6B1A14 !important;
+}
+
+main .badge.text-bg-info,
+main .badge.bg-info {
+  background-color: var(--adecco-blue) !important;
+  color: #0F3A5C !important;
+}
+
+/* Reservar (btn-success): amarillo intenso, el acento cálido de la marca */
+.btn-success {
+  --bs-btn-color: #000;
+  --bs-btn-bg: var(--adecco-yellow-strong);
+  --bs-btn-border-color: var(--adecco-yellow-strong);
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #F5C400;
+  --bs-btn-hover-border-color: #F5C400;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #E6B800;
+  --bs-btn-active-border-color: #E6B800;
+  --bs-btn-focus-shadow-rgb: 255, 212, 59;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Tablas de listado
+   -------------------------------------------------------------------------- */
+main .table {
+  --bs-table-striped-bg: rgba(84, 195, 189, .06);
+  --bs-table-hover-bg: rgba(84, 195, 189, .12);
+  vertical-align: middle;
+}
+
+main > .table,
+main > .table-responsive:not(.border) > .table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--cd-line);
+  border-radius: var(--cd-radius);
+  overflow: hidden;
+  box-shadow: var(--cd-shadow);
+}
+
+main .table-responsive.border {
+  border-color: var(--cd-line) !important;
+  border-radius: var(--cd-radius) !important;
+  box-shadow: var(--cd-shadow);
+}
+
+main .table > thead {
+  --bs-table-bg: var(--adecco-teal-soft);
+}
+
+main .table > thead th {
+  padding-block: .85rem;
+  border-bottom: 2px solid var(--adecco-teal);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--bs-emphasis-color);
+  white-space: nowrap;
+}
+
+main .table > tbody td {
+  padding-block: .8rem;
+}
+
+main .table > tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+
+main .table > :not(caption) > * > :first-child {
+  padding-left: 1.1rem;
+}
+
+main .table > :not(caption) > * > :last-child {
+  padding-right: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Vestuario: tarjetas de prenda con imagen
+   -------------------------------------------------------------------------- */
+.cd-item-card {
+  overflow: hidden;
+  border: 1px solid var(--cd-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--cd-shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cd-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cd-shadow-hover);
+}
+
+.cd-item-media {
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background-color: var(--adecco-teal-soft);
+}
+
+.cd-item-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.cd-item-card:hover .cd-item-media img {
+  transform: scale(1.04);
+}
+
+/* Ilustraciones de categoría: fondo pastel en rotación y el blanco se funde */
+.cd-item-media-illustration img {
+  object-fit: contain;
+  padding: 1rem;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05) contrast(1.08);
+}
+
+.col:nth-child(6n + 1) .cd-item-media-illustration { background-color: #E3F5F3; }
+.col:nth-child(6n + 2) .cd-item-media-illustration { background-color: #FFF4CC; }
+.col:nth-child(6n + 3) .cd-item-media-illustration { background-color: #E4F2DF; }
+.col:nth-child(6n + 4) .cd-item-media-illustration { background-color: #E2EEF9; }
+.col:nth-child(6n + 5) .cd-item-media-illustration { background-color: #FCEBD9; }
+.col:nth-child(6n + 6) .cd-item-media-illustration { background-color: #EEE8F9; }
+
+.cd-item-card .card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem 1rem;
+}
+
+.cd-item-card .card-title {
+  margin-bottom: .35rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.cd-item-card .card-title a {
+  text-decoration: none;
+}
+
+.cd-item-card .card-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--adecco-teal);
+}
+
+/* La categoría sube encima del título, como antetítulo */
+.cd-item-card .cd-item-category {
+  order: -1;
+  margin-bottom: .4rem !important;
+  font-family: var(--adecco-font-body);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--adecco-teal-text) !important;
+}
+
+.cd-item-card .cd-item-location {
+  margin-bottom: .85rem !important;
+  font-family: var(--adecco-font-body);
+  font-size: .875rem;
+}
+
+.cd-item-card .cd-item-location::before {
+  content: "\f3c5";
+  margin-right: .4rem;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--adecco-teal-text);
+}
+
+.cd-item-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .6rem;
+  font-size: .875rem;
+  color: var(--bs-secondary-color);
+}
+
+.cd-item-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: .75rem;
+}
+
+.cd-item-specs > span {
+  padding: .25rem .7rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  font-size: .8rem;
+}
+
+.cd-item-donation {
+  margin-bottom: .6rem;
+  font-size: .8rem;
+  color: var(--bs-secondary-color);
+}
+
+.cd-item-donation::before {
+  content: "\f4c0";
+  margin-right: .4rem;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--adecco-teal-text);
+}
+
+.cd-item-desc {
+  margin-bottom: 0;
+  font-size: .9rem;
+  color: var(--bs-secondary-color);
+}
+
+.cd-item-card .card-footer {
+  flex-wrap: wrap;
+  align-items: center;
+  padding: .85rem 1.35rem 1.1rem;
+  border-top: 1px dashed var(--cd-line);
+  background-color: transparent;
+}
+
+.cd-item-card .card-footer .btn {
+  --bs-btn-padding-y: .35rem;
+  --bs-btn-padding-x: .85rem;
+  --bs-btn-font-size: .875rem;
+}
+
+.cd-item-card .card-footer form {
+  margin-bottom: 0 !important;
+}
+
+.cd-item-card .card-footer > .btn-primary {
+  margin-left: auto;
+}
+
+.cd-item-card .card-footer > form:only-child {
+  flex: 1;
+}
+
+.cd-item-card .card-footer > form:only-child .btn {
+  width: 100%;
+}
+
+.cd-item-card .card-footer .alert {
+  flex: 1;
+  margin: 0;
+  padding: .45rem .75rem;
+  border: 0;
+  font-size: .82rem;
+}
+
+/* Categorías en modo tarjetas: ilustración completa sobre pastel */
+#view-cards .card {
+  border-radius: 1.25rem;
+  background-color: #E3F5F3;
+  box-shadow: var(--cd-shadow);
+}
+
+#view-cards .col:nth-child(3n + 2) .card { background-color: #FFF4CC; }
+#view-cards .col:nth-child(3n + 3) .card { background-color: #E4F2DF; }
+
+#view-cards .card img {
+  object-fit: contain !important;
+  padding: 1.5rem;
+  mix-blend-mode: multiply;
+}
+
+/* --------------------------------------------------------------------------
+   Iniciar sesión y registro: panel de marca a la izquierda
+   -------------------------------------------------------------------------- */
+.cd-auth-card {
+  overflow: hidden;
+  margin-block: 1rem 2rem;
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .1) !important;
+}
+
+.cd-auth-panel {
+  padding: 2.5rem;
+  color: #000;
+  background:
+    radial-gradient(circle at 100% 100%, var(--adecco-yellow-strong) 0 5.5rem, transparent 5.6rem),
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, .45), transparent 45%),
+    var(--adecco-teal);
+}
+
+.cd-auth-panel .cd-brand-mark {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .6);
+}
+
+.cd-auth-panel h2 {
+  font-weight: 700;
+}
+
+.cd-auth-panel li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .8rem;
+  font-weight: 700;
+}
+
+.cd-auth-panel li i {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.cd-auth-card .card-body {
+  padding: 2.5rem !important;
+}
+
+.cd-auth-card .card-body h1 {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Pie de página
+   -------------------------------------------------------------------------- */
+.cd-footer {
+  position: relative;
+  margin-top: 2rem;
+  padding: 2.5rem 0 1.5rem !important;
+  border-top: 0 !important;
+  background-color: var(--adecco-teal-soft);
+  font-size: .925rem;
+}
+
+.cd-footer.text-secondary {
+  color: var(--bs-body-color) !important;
+}
+
+.cd-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--adecco-teal) 0 78%, var(--adecco-yellow-strong) 78% 100%);
+}
+
+.cd-footer-title {
+  font-family: var(--adecco-font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.cd-footer-links a {
+  font-weight: 700;
+  color: var(--bs-emphasis-color);
+}
+
+.cd-footer-credit {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cd-line);
+  font-size: .8rem;
+  color: var(--bs-secondary-color);
+}
+
+.cd-footer-credit .fa-heart {
+  color: var(--adecco-teal-text);
+}

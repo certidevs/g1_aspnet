@@ -4,8 +4,20 @@
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-9 col-lg-6">
-        <div class="card shadow-sm">
+    <div class="col-md-11 col-lg-10 col-xl-9">
+        <div class="card shadow-sm cd-auth-card">
+            <div class="row g-0">
+                <div class="col-md-5 cd-auth-panel">
+                    <img class="cd-brand-mark mb-4" src="~/images/brand/logo-mark.svg" alt="" width="48" height="48" />
+                    <h2 class="h3 mb-3">Únete al ropero solidario</h2>
+                    <p class="mb-4">Crea tu cuenta y prepara tu entrevista con la ropa adecuada. Solo necesitas unos datos básicos.</p>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Busca por talla, color y sede</li>
+                        <li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reserva y recoge cuando te venga bien</li>
+                        <li><i class="fa-solid fa-heart" aria-hidden="true"></i> Una iniciativa de Fundación Adecco</li>
+                    </ul>
+                </div>
+                <div class="col-md-7">
             <div class="card-body p-4">
                 <h1 class="h3 mb-3">Crear cuenta</h1>
                 <form method="post">
@@ -40,6 +52,8 @@
                     <button class="btn btn-primary mt-4" type="submit">Crear cuenta</button>
                 </form>
                 <p class="small text-secondary mt-3 mb-0">¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión</a>.</p>
+            </div>
+                </div>
             </div>
         </div>
     </div>

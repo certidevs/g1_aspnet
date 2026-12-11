@@ -4,8 +4,20 @@
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-5">
-        <div class="card shadow-sm">
+    <div class="col-md-11 col-lg-10 col-xl-9">
+        <div class="card shadow-sm cd-auth-card">
+            <div class="row g-0">
+                <div class="col-md-5 cd-auth-panel">
+                    <img class="cd-brand-mark mb-4" src="~/images/brand/logo-mark.svg" alt="" width="48" height="48" />
+                    <h2 class="h3 mb-3">Vístete para tu próxima oportunidad</h2>
+                    <p class="mb-4">Entra en CorporaDress para reservar la ropa de tu entrevista y recogerla en la sede que te venga mejor.</p>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fa-solid fa-shirt" aria-hidden="true"></i> Prendas formales revisadas y listas</li>
+                        <li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reserva en línea en un minuto</li>
+                        <li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Sin coste y con total discreción</li>
+                    </ul>
+                </div>
+                <div class="col-md-7">
             <div class="card-body p-4">
                 <h1 class="h3 mb-3">Iniciar sesión</h1>
                 @if (Model.ShowLoggedOutMessage)
@@ -32,6 +44,8 @@
                     <button class="btn btn-primary w-100" type="submit">Entrar</button>
                 </form>
                 <p class="small text-secondary mt-3 mb-0">¿No tienes cuenta? <a asp-action="Register">Regístrate</a>.</p>
+            </div>
+                </div>
             </div>
         </div>
     </div>
