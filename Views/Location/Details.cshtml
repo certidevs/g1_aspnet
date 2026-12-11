@@ -3,8 +3,6 @@
     ViewData["Title"] = Model.Name;
 }
 
-<h1>Localización de @Model.Name</h1>
-
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="mb-0">@Model.Name</h1>
@@ -14,7 +12,7 @@
             <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
 
             <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
-                onsubmit="return confirm('¿Seguro que quieres borrar esta localización?');">
+                onsubmit="return confirm('¿Seguro que quieres borrar esta sede?');">
                 <button class="btn btn-danger" type="submit">Borrar</button>
             </form>
         </div>
@@ -26,7 +24,7 @@
     @* Columna izquierda *@
     <div class="col-md-6">
         <dl class="row">
-            <dt class="col-sm-3">Nombre de la Localización</dt>
+            <dt class="col-sm-3">Nombre de la sede</dt>
             <dd class="col-sm-9">@Model.Name</dd>
 
             <dt class="col-sm-3">Ciudad</dt>
@@ -84,7 +82,7 @@
             @if (Model.ClothingItems.Count == 0)
             {
                 <p class="text-secondary mb-0">
-                    No se encontraron prendas en esta localización.
+                    No se encontraron prendas en esta sede.
                 </p>
             }
             else
@@ -125,7 +123,7 @@
         @if (Model.Donations.Count == 0)
         {
             <p class="text-secondary">
-                No se hicieron donaciones a esta localización.
+                No se hicieron donaciones a esta sede.
             </p>
         }
         else
