@@ -2,7 +2,7 @@
 @model PaginatedList<Location>
 
 @{
-    ViewData [ "Title"] = "Localizaciones";
+    ViewData["Title"] = "Localizaciones";
 
     //Comprobacion para los botones
     var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
@@ -29,7 +29,8 @@
             <label for="search" class="form-label">
                 Nombre
             </label>
-            <input id="search" name="search" value="@ViewBag.search" class="form-control" placeholder="Nombre de la sede" />
+            <input id="search" name="search" value="@ViewBag.search" class="form-control"
+                   placeholder="Nombre de la sede" />
         </div>
 
         @*
@@ -64,20 +65,28 @@
 }
 else
 {
-    <div class="table-responsive border rounded">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr><th>Nombre</th><th>Ciudad</th><th>Dirección</th><th>Teléfono</th><th>Estado</th><th></th></tr>
-            </thead>
-            <tbody>
-                @foreach (var location in Model)
-                {
-                    <tr>
-                        <td class="fw-semibold"><a asp-action="Details" asp-route-id="@location.Id">@location.Name</a></td>
-                        <td>@location.City</td>
-                        <td>@location.Address</td>
-                        <td>@location.Phone</td>
-                        <td><span class="badge @(location.IsActive ? "text-bg-success" : "text-bg-secondary")">@(location.IsActive ? "Activa" : "Inactiva")</span></td>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Ciudad</th>
+                <th>Dirección</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var location in Model)
+            {
+                <tr>
+                    <td class="fw-semibold"><a asp-action="Details" asp-route-id="@location.Id">@location.Name</a></td>
+                    <td>@location.City</td>
+                    <td>@location.Address</td>
+                    <td>@location.Phone</td>
+                    <td><span class="badge @(location.IsActive ? "text-bg-success" : "text-bg-secondary")">@(location.IsActive ?
+                                        "Activa" : "Inactiva")</span></td>
                         <td class="text-end">
                             @*<a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@location.Id">Ver</a>*@
                             @if (User.IsInRole(RoleNames.Admin))
@@ -85,7 +94,7 @@ else
                                 <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@location.Id">Editar</a>
 
                                 <form asp-action="Delete" asp-route-id="@location.Id" method="post" class="d-inline"
-                                    onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
+                                      onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
                                     <button class="btn btn-outline-danger" type="submit">Eliminar</button>
                                 </form>
                             }
@@ -94,33 +103,27 @@ else
                 }
             </tbody>
         </table>
-    </div>
 
-    @if (Model.TotalPages > 1) 
-    {
-        <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
-        <div class="d-flex align-items-center gap-2 mt-3">
-            <a asp-action="Index"
-                asp-route-pageNumber="@(Model.PageIndex - 1)"
-                asp-route-sortBy="@ViewBag.sortBy"
-                asp-route-descending="@ViewBag.descending"
-                asp-route-search="@ViewBag.Search"
-                class="btn btn-outline-primary @prevDisabled">
+
+        @if (Model.TotalPages > 1)
+        {
+            <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
+            <div class="d-flex align-items-center gap-2 mt-3">
+                <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-sortBy="@ViewBag.sortBy"
+                   asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search"
+                   class="btn btn-outline-primary @prevDisabled">
                     Anterior
-            </a>
+                </a>
 
-            <span>Página @Model.PageIndex de @Model.TotalPages</span>
+                <span>Página @Model.PageIndex de @Model.TotalPages</span>
 
-            <a asp-action="Index"
-                asp-route-pageNumber="@(Model.PageIndex + 1)"
-                asp-route-sortBy="@ViewBag.sortBy"
-                asp-route-descending="@ViewBag.descending"
-                asp-route-search="@ViewBag.Search"
-                class="btn btn-outline-primary @nextDisabled">
+                <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-sortBy="@ViewBag.sortBy"
+                   asp-route-descending="@ViewBag.descending" asp-route-search="@ViewBag.Search"
+                   class="btn btn-outline-primary @nextDisabled">
                     Siguiente
-            </a>
-        </div>
+                </a>
+            </div>
+        }
     }
-}
 
 
