@@ -145,13 +145,13 @@ public class ReservationsController : Controller
 
             var users = userManager.GetUsersInRoleAsync(RoleNames.User).Result;
 
-            ViewBag.Users = new SelectList(users.OrderBy(u => u.UserName), "Id", "UserName");
+            ViewBag.Users = new SelectList(users.OrderBy(u => u.UserName), "Id", "DisplayName");
 
         }
         else
         {
 
-            ViewBag.Users = new SelectList(context.Users.Where(u => u.Id == User.GetRequiredUserId()), "Id", "UserName");
+            ViewBag.Users = new SelectList(context.Users.Where(u => u.Id == User.GetRequiredUserId()), "Id", "DisplayName");
 
 
         }
