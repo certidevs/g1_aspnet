@@ -139,9 +139,6 @@ public class CategoriesController : Controller
             category.ImageFileName = await ImageController.SaveImage(environment, category.ImageFile);
         }
 
-        // guardado de imagenes
-        category.ImageFileName = await ImageController.SaveImage(environment, category.ImageFile);
-
 
         if (category.Id == 0)
         {
