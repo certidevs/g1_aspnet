@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using G1AspNet.Models;
 using G1AspNet.Enums;
+using System.Globalization;
 
 namespace G1AspNet.Data;
 
@@ -340,7 +341,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = barcelona,
-                    Donation = donacionMaria
+                    Donation = donacionMaria,
+                    ImageFileName = ClothingItemFilePath("Camisa blanca")
                 },
                 new ClothingItem
                 {
@@ -466,7 +468,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = polos,
                     Location = valencia,
-                    Donation = donacionLaura
+                    Donation = donacionLaura,
+                    ImageFileName = ClothingItemFilePath("Polo blanco")
                 },
                 new ClothingItem
                 {
@@ -494,7 +497,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = pantalones,
                     Location = madrid,
-                    Donation = donacionDaniel
+                    Donation = donacionDaniel,
+                    ImageFileName = ClothingItemFilePath("Pantalon negro de Vestir")
                 },
                 new ClothingItem
                 {
@@ -508,7 +512,9 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = calzado,
                     Location = madrid,
-                    Donation = donacionDaniel
+                    Donation = donacionDaniel,
+                    ImageFileName = ClothingItemFilePath("Zapatos marrones")
+                    
                 },
                 new ClothingItem
                 {
@@ -578,7 +584,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = americanas,
                     Location = barcelona,
-                    Donation = donacionLuz
+                    Donation = donacionLuz,
+                    ImageFileName = ClothingItemFilePath("Americana azul")
                 },
                 new ClothingItem
                 {
@@ -678,7 +685,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = accesorios,
                     Location = barcelona,
-                    Donation = donacionRoberto
+                    Donation = donacionRoberto,
+                    ImageFileName = ClothingItemFilePath("Corbata azul")
                 },
                 new ClothingItem
                 {
@@ -903,5 +911,16 @@ public static class DbInitializer
                 throw new InvalidOperationException($"No se pudo asignar el rol {role} a {username}.");
             }
         }
+    }
+
+    const string DBImagesPath = "/images/dataBaseImages/";
+    private static string? ClothingItemFilePath(string clothingItemName)
+    {
+        if (string.IsNullOrWhiteSpace(clothingItemName))
+        {
+            return null;
+        }
+
+        return $"{DBImagesPath}{CultureInfo.CurrentCulture.TextInfo.ToTitleCase(clothingItemName.ToLower()).Replace(" ", "")}.jpeg";
     }
 }
