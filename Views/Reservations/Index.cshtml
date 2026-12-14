@@ -18,7 +18,7 @@
     </div>
 
     <div class="d-flex align-items-center gap-2">
-        <a class="btn btn-primary" asp-action="Create">Nueva reserva</a>
+        <a class="btn btn-primary" asp-action="Create"><i class="fa-solid fa-plus"></i> Nueva reserva</a>
 
         @if (User.IsInRole(RoleNames.Admin))
         {
@@ -66,8 +66,8 @@
         </div>
 
         <div class="col-12 col-lg-auto d-flex gap-2">
-            <button class="btn btn-primary" type="submit">Filtrar</button>
-            <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Filtrar</button>
+            <a class="btn btn-outline-secondary" asp-action="Index"><i class="fa-solid fa-eraser"></i> Limpiar</a>
         </div>
     </form>
 </div>
@@ -113,7 +113,7 @@ else
                         <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@reservation.Id">Ver</a>
                         <form asp-action="Delete" asp-route-id="@reservation.Id" method="post" class="d-inline"
                               onsubmit="return confirm('¿Seguro que quieres eliminar esta reserva?');">
-                            <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Eliminar</button>
                         </form>
                     </td>
                 </tr>

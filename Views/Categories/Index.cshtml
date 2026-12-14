@@ -16,7 +16,7 @@
     </div>
     @if (User.IsInRole(RoleNames.Admin))
     {
-        <a class="btn btn-primary" asp-action="Create">Nueva categoría</a>
+        <a class="btn btn-primary" asp-action="Create"><i class="fa-solid fa-plus"></i> Nueva categoría</a>
     }
 </div>
 
@@ -35,11 +35,11 @@
         </div>
         *@
         <div class="col-lg-2 col-12 d-flex gap-2">
-            <button class="btn btn-primary" type="submit">
-                Buscar
+            <button class="btn btn-primary w-100" type="submit">
+                <i class="fa-solid fa-filter"></i> Filtrar
             </button>
-            <a class="btn btn-outline-secondary w-100" asp-action="Index">
-                Limpiar
+            <a class="btn btn-outline-secondary filter-button" asp-action="Index">
+                <i class="fa-solid fa-eraser"></i> Limpiar
             </a>
         </div>
     </div>
@@ -82,11 +82,11 @@ else
                             @*<a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@category.Id">Ver</a>*@
                             @if (User.IsInRole(RoleNames.Admin))
                             {
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@category.Id">Editar</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@category.Id"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
 
                                 <form asp-action="Delete" asp-route-id="@category.Id" method="post" class="d-inline"
                                     onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
-                                    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Eliminar</button>
                                 </form>
                             }
                         </td>

@@ -10,7 +10,7 @@
     </div>
     @if (User.IsInRole(RoleNames.Admin))
     {
-        <a class="btn btn-primary" asp-action="Create">Nueva prenda</a>
+        <a class="btn btn-primary" asp-action="Create"><i class="fa-solid fa-plus"></i> Nueva prenda</a>
     }
 </div>
 
@@ -68,12 +68,12 @@
         }
         <div class="col-md-auto">
             <button class="btn btn-primary" type="submit">
-                Buscar
+                <i class="fa-solid fa-filter"></i> Filtrar
             </button>
         </div>
         <div class="col-md-auto">
             <a class="btn btn-outline-secondary w-100" asp-action="Index">
-                Limpiar
+               <i class="fa-solid fa-eraser"></i> Limpiar
             </a>
         </div>
     </div>
@@ -162,10 +162,10 @@ else
                             @* Solo se puede eliminar una prendra por un usuario admin, mientras no tenga una reserva pendiente *@
                             @if (User.IsInRole(RoleNames.Admin))
                             {
-                                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
                                 <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
                                     onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
-                                    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                                    <button class="btn btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Eliminar</button>
                                 </form>
                                 <a class="btn btn-primary" asp-controller="Reservations" asp-action="Create" asp-route-clothingItemId="@item.Id">Reservar</a>
                             }
@@ -185,7 +185,7 @@ else
                             @* Solo se puede eliminar una prendra por un usuario admin, mientras no tenga una reserva pendiente *@
                             @if (User.IsInRole(RoleNames.Admin))
                             {
-                                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
                                 <div class="alert alert-danger py-2 lh-sm mb-0">No se puede eliminar, prestamo en curso.</div>
                             }
                             @* Solo se puede reservar una prenda para los user, mientras la prenda no tenga una reserva pendiente *@

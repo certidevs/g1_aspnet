@@ -2,7 +2,7 @@
 @model PaginatedList<Location>
 
 @{
-    ViewData [ "Title"] = "Sedes";
+    ViewData["Title"] = "Sedes";
 
     //Comprobacion para los botones
     var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
@@ -18,7 +18,7 @@
     </div>
     @if (User.IsInRole(RoleNames.Admin))
     {
-        <a class="btn btn-primary" asp-action="Create">Nueva sede</a>
+        <a class="btn btn-primary" asp-action="Create"><i class="fa-solid fa-plus"></i> Nueva sede</a>
     }
 </div>
 
@@ -49,11 +49,11 @@
         </div>
         
         <div class="col-lg-2 col-12 d-flex gap-2">
-            <button class="btn btn-primary" type="submit">
-                Buscar
+            <button class="btn btn-primary w-100" type="submit">
+                <i class="fa-solid fa-filter"></i> Filtrar
             </button>
-            <a class="btn btn-outline-secondary w-100" asp-action="Index">
-                Limpiar
+            <a class="btn btn-outline-secondary filter-button" asp-action="Index">
+                <i class="fa-solid fa-eraser"></i> Limpiar
             </a>
         </div>
     </div>
@@ -86,16 +86,16 @@ else
                     <td>@location.Address</td>
                     <td>@location.Phone</td>
                     <td><span class="badge @(location.IsActive ? "text-bg-success" : "text-bg-secondary")">@(location.IsActive ?
-                                        "Activa" : "Inactiva")</span></td>
+                                                                "Activa" : "Inactiva")</span></td>
                         <td class="text-end">
                             @*<a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@location.Id">Ver</a>*@
                             @if (User.IsInRole(RoleNames.Admin))
                             {
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@location.Id">Editar</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@location.Id"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
 
                                 <form asp-action="Delete" asp-route-id="@location.Id" method="post" class="d-inline"
                                       onsubmit="return confirm('¿Seguro que quieres eliminar esta prenda?');">
-                                    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Eliminar</button>
                                 </form>
                             }
                         </td>
