@@ -120,18 +120,35 @@ else
                         <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@reservation.Id">Ver</a>
                         <form asp-action="Delete" asp-route-id="@reservation.Id" method="post" class="d-inline"
                               onsubmit="return confirm('¿Seguro que quieres eliminar esta reserva?');">
-                            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Eliminar</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-  
-}
+                            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i>
+                                Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
 
+        @if (Model.TotalPages > 1)
+        {
+            <div class="d-flex align-items-center gap-2 mt-3">
+                <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-search="@ViewBag.search"
+                   asp-route-idUser="@ViewBag.idUser" asp-route-pickup="@dateFromStr" asp-route-expire="@dateToStr"
+                   class="btn btn-outline-primary @prevDisabled">
+                    <i class="fa-solid fa-arrow-left"></i> Anterior
+                </a>
+
+                <span>Página @Model.PageIndex de @Model.TotalPages</span>
+
+                <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-search="@ViewBag.search"
+                   asp-route-idUser="@ViewBag.idUser" asp-route-pickup="@dateFromStr" asp-route-expire="@dateToStr"
+                   class="btn btn-outline-primary @nextDisabled">
+                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        }
+ }
         
-    </div>
+</div>
     
 
-}
