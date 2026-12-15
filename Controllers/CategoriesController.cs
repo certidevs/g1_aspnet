@@ -9,14 +9,16 @@ namespace G1AspNet.Controllers;
 public class CategoriesController : Controller
 {
     private readonly ApplicationDbContext context;
+    private readonly IWebHostEnvironment environment;
 
-    public CategoriesController(ApplicationDbContext context)
+    public CategoriesController(ApplicationDbContext context, IWebHostEnvironment environment)
     {
         this.context = context;
+        this.environment = environment;
     }
 
     // Listado de categorías con su número de prendas.
-    public IActionResult Index(string? search, int? cantPrendas, int pageNumber = 1, int pageSize = 5)
+    public IActionResult Index(string? search, int? cantPrendas, int pageNumber = 1, int pageSize = 9)
     {
         // Añade estas lineas para que el usuario no cambie manualmente el numero de la pagina y no le pete
         // son comprobaciones de seguridad
@@ -104,7 +106,7 @@ public class CategoriesController : Controller
     // Recibe el formulario. Id == 0 es una categoría nueva; Id > 0 es una que se edita.
     [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
-    public IActionResult Save(Category category)
+    public async Task<IActionResult> Save(Category category, bool removeImage = false)
     {
         // Si falla alguna validación ([Required], [StringLength]...), volvemos al formulario.
         if (!ModelState.IsValid)
@@ -123,6 +125,20 @@ public class CategoriesController : Controller
         }
 
         category.Name = name;
+
+        // detectar si ya habia una imagen antes
+        ClothingItem? actual = await context.ClothingItems.AsNoTracking().FirstOrDefaultAsync(x => x.Id == category.Id);
+        if (actual != null && removeImage)
+        {
+            ImageController.DeleteImage(environment, actual.ImageFileName);
+        }
+
+        if (removeImage)
+        {
+            // guardado de la imagenen
+            category.ImageFileName = await ImageController.SaveImage(environment, category.ImageFile);
+        }
+
 
         if (category.Id == 0)
         {
@@ -161,6 +177,9 @@ public class CategoriesController : Controller
             TempData["Error"] = "No se puede eliminar la categoría: tiene prendas.";
             return RedirectToAction("Details", new { id });
         }
+
+        // eliminación de la imagen si contiene una relacionada
+        ImageController.DeleteImage(environment, category.ImageFileName);
 
         context.Categories.Remove(category);
         context.SaveChanges();

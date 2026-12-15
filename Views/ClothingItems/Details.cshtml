@@ -57,15 +57,11 @@
     </div>
 </div>
 
-
-
-
-
 <div class="row mt-4 gx-2">
 
     @* Columna izquierda *@
     <div class="col-md-8">
-        <dl class="row">
+        <dl class="row cd-detail-list">
 
             <dt class="col-sm-3">Descripción</dt>
             <dd class="col-sm-9">
@@ -170,13 +166,16 @@
                         max-height: 500px;" 
                  />
         }
+        else
+        {
+            @* Sin foto propia: ilustración de su categoría o genérica *@
+            <div class="cd-detail-media">
+                <img src="@(!string.IsNullOrWhiteSpace(Model.Category?.ImageFileName) ? Model.Category!.ImageFileName : Url.Content("~/images/brand/prenda-placeholder.svg"))" alt="@Model.Name" />
+            </div>
+        }
     </div>
 
 </div>
-
-
-
-
 
 @if(User.Identity?.IsAuthenticated ?? false)
 {
@@ -229,4 +228,3 @@ else
 {
     <a class="btn btn-outline-secondary" asp-action="Index">Volver al listado</a>
 }
-
