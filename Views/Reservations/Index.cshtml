@@ -1,4 +1,4 @@
-@model List<Reservation>
+@model PaginatedList<Reservation>
 @{
     ViewData["Title"] = "Reservas";
     string BadgeClass(ReservationStatus status) => status switch
@@ -9,7 +9,14 @@
         ReservationStatus.Cancelled => "text-bg-secondary",
         ReservationStatus.Expired => "text-bg-danger",
         _ => "text-bg-light"
+        
     };
+
+    string? dateFromStr = ViewBag.PickupDate != null ? ((DateTime)ViewBag.PickupDate).ToString("yyyy-MM-dd") : null;
+    string? dateToStr = ViewBag.Expire != null ? ((DateTime)ViewBag.Expire).ToString("yyyy-MM-dd") : null;
+    //Comprobacion para los botones
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
 }
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
@@ -120,5 +127,31 @@ else
                 }
             </tbody>
         </table>
+@if (Model.TotalPages > 1) 
+{
+    <!-- Pasale todos los parametros de busqueda cuando le de al boton de siguiente, porque si no te los borra y se vuelve un poco loco.-->
+    <div class="d-flex align-items-center gap-2 mt-3">
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)"
+         asp-route-search="@ViewBag.Search" asp-route-Usuarios="@ViewBag.Usuarios" asp-route-dateFrom="@dateFromStr"
+        asp-route-dateTo="@dateToStr""
+        class="btn btn-outline-primary @prevDisabled">
+            Anterior
+        </a>
+
+        <span>Página @Model.PageIndex de @Model.TotalPages</span>
+
+        
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)"
+         asp-route-search="@ViewBag.Search" asp-route-Usuarios="@ViewBag.Usuarios" asp-route-dateFrom="@dateFromStr"
+        asp-route-dateTo="@dateToStr""
+        class="btn btn-outline-primary @nextDisabled">
+            Siguiente
+        </a>
     </div>
+}
+
+        
+    </div>
+    
+
 }
