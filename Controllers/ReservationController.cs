@@ -40,8 +40,12 @@ public class ReservationsController : Controller
     };
 
 
-    public async Task<IActionResult> Index(string? search, string? idUser, DateTime? pickUp, DateTime? expire)
+    public async Task<IActionResult> Index(string? search, string? idUser, DateTime? pickUp, 
+    DateTime? expire, int pageNumber = 1, int pageSize = 5)
     {
+
+        pageNumber = pageNumber < 1 ? 1 : pageNumber;
+        pageSize = pageSize < 1 ? 5 : pageSize;
 
         var reservations = context.Reservations.AsQueryable();
 
@@ -51,8 +55,7 @@ public class ReservationsController : Controller
         {
             reservations = reservations
             .Include(r => r.ClothingItem)
-            .Include(r => r.ApplicationUser)
-            .OrderBy(r => r.Id);
+            .Include(r => r.ApplicationUser);
 
             ViewBag.Users = await userManager.Users
                 .OrderBy(u => u.DisplayName)
@@ -68,9 +71,6 @@ public class ReservationsController : Controller
 
 
             }
-
-
-
 
         }
         else
@@ -106,16 +106,19 @@ public class ReservationsController : Controller
             reservations = reservations.Where(r => r.ExpiresAt >= expire);
 
         }
+       
 
         ViewBag.search = search;
 
         ViewBag.PickupDate = pickUp;
 
-        ViewBag.Expire = expire;
+        ViewBag.Expire = expire;      
+                     
+        ViewBag.Usuarios = idUser;
 
-        var reserves = reservations.OrderBy(r => r.ClothingItem.Name).ToList();
+        var pagedItems = PaginatedList<Reservation>.Create(reservations, pageNumber, pageSize);        
 
-        return View(reserves);
+        return View(pagedItems);
 
     }
 
