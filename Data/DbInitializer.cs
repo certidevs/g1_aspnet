@@ -342,7 +342,8 @@ public static class DbInitializer
                     Category = camisas,
                     Location = barcelona,
                     Donation = donacionMaria,
-                    ImageFileName = ClothingItemFilePath("Camisa blanca")
+                    ImageFileName = "/images/dataBaseImages/CamisaBlanca.jpeg"
+
                 },
                 new ClothingItem
                 {
@@ -356,7 +357,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = valencia,
-                    Donation = donacionAlan
+                    Donation = donacionAlan,
+                    ImageFileName = "/images/dataBaseImages/CamisaAzul.jpeg"
                 },
                 new ClothingItem
                 {
@@ -370,7 +372,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = pantalones,
                     Location = valencia,
-                    Donation = donacionAlan
+                    Donation = donacionAlan,
+                    ImageFileName = "/images/dataBaseImages/PantalónNegro.jpeg"
                 },
                 new ClothingItem
                 {
@@ -384,7 +387,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = americanas,
                     Location = madrid,
-                    Donation = donacionMaria
+                    Donation = donacionMaria,
+                    ImageFileName = "/images/dataBaseImages/AmericanaGris.jpeg"
                 },
                 new ClothingItem
                 {
@@ -398,7 +402,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = calzado,
                     Location = madrid,
-                    Donation = null
+                    Donation = null,
+                    ImageFileName = "/images/dataBaseImages/ZapatosNegros.jpeg"
                 },
                 new ClothingItem
                 {
@@ -412,7 +417,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = madrid,
-                    Donation = donacionClara
+                    Donation = donacionClara,
+                    ImageFileName = "/images/dataBaseImages/CamisaBlancaDeMujer.jpeg"
                 },
                 new ClothingItem
                 {
@@ -426,7 +432,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = pantalones,
                     Location = madrid,
-                    Donation = donacionClara
+                    Donation = donacionClara,
+                    ImageFileName = "/images/dataBaseImages/PantalónAzulMarino.jpeg"
                 },
                 new ClothingItem
                 {
@@ -440,7 +447,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = americanas,
                     Location = barcelona,
-                    Donation = donacionRoberto
+                    Donation = donacionRoberto,
+                    ImageFileName = "/images/dataBaseImages/AmericanaNegraDeRoberto.jpeg"
                 },
                 new ClothingItem
                 {
@@ -454,7 +462,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = barcelona,
-                    Donation = donacionRoberto
+                    Donation = donacionRoberto,
+                    ImageFileName = "/images/dataBaseImages/CamisaAzulDeVestir.jpeg"
                 },
                 new ClothingItem
                 {
@@ -469,7 +478,7 @@ public static class DbInitializer
                     Category = polos,
                     Location = valencia,
                     Donation = donacionLaura,
-                    ImageFileName = ClothingItemFilePath("Polo blanco")
+                    ImageFileName = "/images/dataBaseImages/PoloBlanco.jpeg"
                 },
                 new ClothingItem
                 {
@@ -483,7 +492,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisetas,
                     Location = valencia,
-                    Donation = donacionLaura
+                    Donation = donacionLaura,
+                    ImageFileName = "/images/dataBaseImages/CamisetaGris.jpeg"
                 },
                 new ClothingItem
                 {
@@ -498,7 +508,7 @@ public static class DbInitializer
                     Category = pantalones,
                     Location = madrid,
                     Donation = donacionDaniel,
-                    ImageFileName = ClothingItemFilePath("Pantalon negro de Vestir")
+                    ImageFileName = "/images/dataBaseImages/PantalónNegroDeVestir.jpeg"
                 },
                 new ClothingItem
                 {
@@ -513,8 +523,7 @@ public static class DbInitializer
                     Category = calzado,
                     Location = madrid,
                     Donation = donacionDaniel,
-                    ImageFileName = ClothingItemFilePath("Zapatos marrones")
-                    
+                    ImageFileName = "/images/dataBaseImages/ZapatosMarrones.jpeg"                    
                 },
                 new ClothingItem
                 {
@@ -528,7 +537,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = barcelona,
-                    Donation = donacionMarta
+                    Donation = donacionMarta,
+                    ImageFileName = "/images/dataBaseImages/CamisaBlancaClásicaDeMarta.jpeg"
                 },
                 new ClothingItem
                 {
@@ -542,7 +552,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = americanas,
                     Location = barcelona,
-                    Donation = donacionMarta
+                    Donation = donacionMarta,
+                    ImageFileName = "/images/dataBaseImages/AmericanaGrisOscuro.jpeg"
                 },
                 new ClothingItem
                 {
@@ -556,7 +567,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = madrid,
-                    Donation = donacionElena
+                    Donation = donacionElena,
+                    ImageFileName = "/images/dataBaseImages/CamisaAzulMarinoDeElena.jpeg"
                 },
                 new ClothingItem
                 {
@@ -570,7 +582,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = pantalones,
                     Location = madrid,
-                    Donation = donacionMariaGracia
+                    Donation = donacionMariaGracia,
+                    ImageFileName = "/images/dataBaseImages/PantalónGris.jpeg"
                 },
                 new ClothingItem
                 {
@@ -585,7 +598,7 @@ public static class DbInitializer
                     Category = americanas,
                     Location = barcelona,
                     Donation = donacionLuz,
-                    ImageFileName = ClothingItemFilePath("Americana azul")
+                    ImageFileName = "/images/dataBaseImages/AmericanaAzul.jpeg"
                 },
                 new ClothingItem
                 {
@@ -599,7 +612,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = calzado,
                     Location = valencia,
-                    Donation = donacionArmando
+                    Donation = donacionArmando,
+                    ImageFileName = "/images/dataBaseImages/ZapatosDeVestir.jpeg"
                 },
                 new ClothingItem
                 {
@@ -613,7 +627,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = madrid,
-                    Donation = donacionDolores
+                    Donation = donacionDolores,
+                    ImageFileName = "/images/dataBaseImages/CamisaBlancaClásicaDeDolores.jpeg"
                 },
                 new ClothingItem
                 {
@@ -627,7 +642,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = pantalones,
                     Location = barcelona,
-                    Donation = donacionElsa
+                    Donation = donacionElsa,
+                    ImageFileName = "/images/dataBaseImages/PantalónAzul.jpeg"
                 },
                 new ClothingItem
                 {
@@ -641,7 +657,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = americanas,
                     Location = valencia,
-                    Donation = donacionMario
+                    Donation = donacionMario,
+                    ImageFileName = "/images/dataBaseImages/AmericanaNegraDeMario.jpeg"
                 },
                 new ClothingItem
                 {
@@ -655,7 +672,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = camisas,
                     Location = madrid,
-                    Donation = donacionSusana
+                    Donation = donacionSusana,
+                    ImageFileName = "/images/dataBaseImages/CamisaGris.jpeg"
                 },
 
                 // ---- Accesorios ----
@@ -671,7 +689,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = accesorios,
                     Location = madrid,
-                    Donation = donacionDaniel
+                    Donation = donacionDaniel,
+                    ImageFileName = "/images/dataBaseImages/CinturónDeCueroNegro.jpeg"
                 },
                 new ClothingItem
                 {
@@ -686,7 +705,7 @@ public static class DbInitializer
                     Category = accesorios,
                     Location = barcelona,
                     Donation = donacionRoberto,
-                    ImageFileName = ClothingItemFilePath("Corbata azul")
+                    ImageFileName = "/images/dataBaseImages/CorbataAzul.jpeg"
                 },
                 new ClothingItem
                 {
@@ -700,7 +719,8 @@ public static class DbInitializer
                     Status = ItemStatus.Available,
                     Category = accesorios,
                     Location = valencia,
-                    Donation = donacionLaura
+                    Donation = donacionLaura,
+                    ImageFileName = "/images/dataBaseImages/BufandaGrisDeLana.jpeg"
                 }
             );
 
@@ -913,14 +933,14 @@ public static class DbInitializer
         }
     }
 
-    const string DBImagesPath = "/images/dataBaseImages/";
-    private static string? ClothingItemFilePath(string clothingItemName)
-    {
-        if (string.IsNullOrWhiteSpace(clothingItemName))
-        {
-            return null;
-        }
+    // const string DBImagesPath = "/images/dataBaseImages/";
+    // private static string? ClothingItemFilePath(string clothingItemName)
+    // {
+    //     if (string.IsNullOrWhiteSpace(clothingItemName))
+    //     {
+    //         return null;
+    //     }
 
-        return $"{DBImagesPath}{CultureInfo.CurrentCulture.TextInfo.ToTitleCase(clothingItemName.ToLower()).Replace(" ", "")}.jpeg";
-    }
+    //     return $"{DBImagesPath}{CultureInfo.CurrentCulture.TextInfo.ToTitleCase(clothingItemName.ToLower()).Replace(" ", "")}.jpeg";
+    // }
 }
