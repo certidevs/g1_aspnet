@@ -592,9 +592,12 @@ main .table > :not(caption) > * > :last-child {
 #view-cards .col:nth-child(3n + 3) .card { background-color: #E4F2DF; }
 
 #view-cards .card img {
-  object-fit: contain !important;
+  /* object-fit: contain !important;
   padding: 1.5rem;
   mix-blend-mode: multiply;
+} */
+  object-fit: cover;
+  padding: 0;
 }
 
 /* --------------------------------------------------------------------------
